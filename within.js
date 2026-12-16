@@ -9,24 +9,15 @@
     listening=on;
     audio.setAttribute('aria-pressed',String(on));
     audio.lastElementChild.textContent=failed?'Retry':on?'Sound on':'Sound off';
-    audio.title=(failed?'重试':on?'暂停':'播放')+' · 本机配乐';
+    audio.title=(failed?'重试':on?'暂停':'播放')+' · Lana Del Rey — Young and Beautiful';
     audio.setAttribute('aria-label',audio.title);
     if(!on||document.hidden)song.pause();
     else song.play().catch(error=>{
       if(listening&&error.name!=='AbortError')soundState(false,true);
     });
   }
-  const picker=document.createElement('input');
-  picker.type='file';picker.accept='audio/*';
-  audio.title='选择本机音频播放，文件不会上传';
-  picker.onchange=()=>{
-    const track=picker.files[0];
-    if(!track)return;
-    if(song.src)URL.revokeObjectURL(song.src);
-    song.src=URL.createObjectURL(track);soundState(true);
-  };
-  audio.onclick=()=>song.src?soundState(!listening):picker.click();
-  document.addEventListener('visibilitychange',()=>{if(song.src)soundState(listening)});
+  audio.onclick=()=>soundState(!listening);
+  document.addEventListener('visibilitychange',()=>soundState(listening));
   const stage=perspectiveStage($('#model'));
   const sky=$('#sky'),air=$('#air'),back=sky.getContext('2d'),front=air.getContext('2d');
   const chapters=[['盛大的世界','The Glittering World'],['众目所向','Everyone Is Watching'],['万千扇窗','A Million Windows'],['窗里的记忆','A Private Life'],['内心世界','The World Within'],['重新看见众生','A Million Worlds'],['写下自己的故事','And Yours?']];
