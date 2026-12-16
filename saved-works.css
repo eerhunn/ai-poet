@@ -1,0 +1,16 @@
+.saved-works{max-width:1250px;margin:0 auto;padding:48px 5% 64px;scroll-margin-top:76px}
+.saved-works h2{font:400 clamp(26px,3vw,40px) var(--serif,serif);margin-bottom:28px;letter-spacing:.09em}
+.saved-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px;align-items:stretch}
+.saved-grid article{padding:clamp(20px,3vw,36px);background:linear-gradient(#231b14ed,#181511fa),url(archive-recent-letter.webp) center/cover;border:1px solid #d9c49836;display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere;transition:transform .35s,border-color .35s}
+.saved-grid article.exploratory{background:linear-gradient(#172531df,#121a24fa),url(archive-recent-rain.webp) center/cover}
+.saved-grid article:hover{border-color:#d9c49892;transform:translateY(-3px)}
+.saved-grid p,.saved-grid small{line-height:1.7;color:#bab4a9;font-size:14px}
+.saved-grid h3{font-size:24px;line-height:1.5;font-weight:400}
+.saved-grid blockquote,.saved-grid p,.ha-manuscript-poem{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.saved-grid blockquote{font-size:17px;line-height:1.9;margin:0;color:#eee8db}
+.ha-manuscript .ha-manuscript-poem{-webkit-line-clamp:4;white-space:pre-line;overflow-wrap:anywhere}
+.saved-grid a{color:#dbc394;font-size:15px}
+.saved-foot{display:flex;gap:16px;justify-content:space-between;align-items:center;margin-top:auto;padding-top:16px;border-top:1px solid #ffffff20}
+.saved-grid button{background:transparent;color:#c8c1b8;border:none;font-size:14px;cursor:pointer}
+.sample-divider{text-align:center;font-size:14px;color:#ada393;padding:30px;border-top:1px solid #ffffff20}
+@media(prefers-reduced-motion:reduce){.saved-grid article:hover{transform:none}}

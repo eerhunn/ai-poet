@@ -1,0 +1,99 @@
+.wordmark:after{content:"✦";font-size:.5em;vertical-align:top;margin-left:.24em;color:#ffdc9a}
+.ha-hero[data-stack="0"] .ha-manuscript{background-image:repeating-linear-gradient(#efe1c6 0 34px,#e3d4ba 35px),url(paper.webp);background-size:auto,cover;background-blend-mode:normal}
+.ha-hero[data-stack="0"] .ha-manuscript h2{font-size:clamp(21px,2vw,36px)}
+.ha-hero[data-stack="0"] .hx-hero-photo{opacity:.42}
+.ha-hero[data-stack="2"] .ha-manuscript,.ha-hero[data-stack="3"] .ha-manuscript{box-shadow:4px 3px #b5a07f,9px 6px #dac8a6,13px 8px #977e5a,0 16px 25px #0006}
+.ha-hero[data-stack="3"] .ha-back-sheet{rotate:-9deg}
+.ha-manuscript h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ha-manuscript .ha-manuscript-foot a:after{content:"";position:absolute;inset:0}
+.ha-manuscript .ha-manuscript-foot a:hover{color:#863619}
+.file-title{flex-wrap:wrap}
+.index-toggle{margin-left:auto;background:none;color:#e2bf93;border:1px solid #bc986553;padding:10px 16px;font:15px var(--ha-serif);cursor:pointer}
+.index-toggle:hover{background:#dcb47822}
+#saved-works .saved-grid:has(article){grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr));gap:34px}
+#saved-works .saved-grid article{background:transparent;border-top:1px solid #c7985d73;border-inline:0;border-bottom:0;padding:24px 0;gap:12px}
+#saved-works .saved-grid article:hover{transform:none}
+#saved-works .saved-grid article h3{font:400 clamp(22px,2vw,32px)/1.45 var(--ha-serif);letter-spacing:.035em;color:#f4e6d1}
+.saved-grid article>small:first-child{font-size:15px;color:#e9ba83;letter-spacing:.06em}
+.saved-grid article.exploratory>small:first-child{color:#a3cdcf}
+.saved-grid article>p{font:18px/1.72 var(--pen)}
+.leaf-group{display:flex;position:relative;perspective:1500px;justify-content:center;isolation:isolate;padding:0;width:100%;text-align:left}
+.saved-grid button.leaf-group{border:0;margin:12px auto;min-height:248px;max-width:900px;filter:drop-shadow(0 16px 21px #0007)}
+.folio-leaf{min-width:0;flex:1;display:flex;flex-direction:column;position:relative;overflow-wrap:anywhere;padding:clamp(21px,2.5vw,44px);background:linear-gradient(95deg,#efe4c9,#e4d2af 89%,#c5ae91);background-blend-mode:normal;color:#362617;box-shadow:0 1px 5px #150c0566,0 5px #ad977e,0 6px #453323,0 9px #c4aa88;transition:transform .6s cubic-bezier(.19,.86,.32,1)}
+.folio-leaf:nth-child(even){background:linear-gradient(92deg,#bfa989,#dfceb1 13%,#ecddc5);background-blend-mode:normal}
+.folio-leaf:nth-child(3){background:linear-gradient(132deg,#273644d9,#101722fc),url(archive-recent-rain.webp) center/cover;color:#fff5e1;box-shadow:0 4px #32424e,0 7px #16232b}
+.exploratory .folio-leaf:nth-child(2){background-color:#c4d3cf;background-image:linear-gradient(92deg,#aaafa5,#deebdf 20%,#c9d9d3),url(paper.webp);color:#142833}
+.leaf-type,.draft-num{display:block;font:14px/1.6 var(--sans);opacity:.8}
+.leaf-name{display:block;font:normal clamp(24px,2.1vw,41px)/1.4 var(--ha-serif);margin:14px 0 18px;letter-spacing:.025em}
+.leaf-lines{white-space:pre-line;font:clamp(19px,1.5vw,25px)/1.9 var(--ha-serif)}
+.underlined{text-decoration:underline;text-decoration-color:#b9823d;text-underline-offset:.23em}
+.draft-num{margin-top:auto;padding-top:20px;text-align:right}
+button .folio-leaf{max-height:290px;padding:clamp(14px,2vw,30px)}
+button .leaf-name{font-size:clamp(19px,1.6vw,28px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button .leaf-lines{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:18px}
+button .folio-leaf:nth-child(odd){transform:rotateY(9deg) rotateZ(-1deg);transform-origin:right}
+button .folio-leaf:nth-child(2){transform:rotateY(-12deg) rotateZ(1deg);transform-origin:left}
+button .folio-leaf:nth-child(3){transform:rotateY(13deg) rotateZ(-1deg);transform-origin:left}
+button.leaf-group:is(:hover,:focus-visible) .folio-leaf{transform:translateY(-7px)}
+button.leaf-group:after{content:'展开手稿　↗';position:absolute;right:15px;bottom:-1px;background:#7c3426;color:#fbe8be;font:15px var(--ha-serif);padding:10px 16px;transform:rotate(-2deg);box-shadow:0 2px 8px #12061144;transition:.36s}
+button.leaf-group:hover:after{translate:0 6px}
+button .draft-num{text-align:left}
+#saved-works .saved-grid.in-list{display:block}
+.in-list .saved-foot{justify-content:start;gap:40px}
+#saved-works .in-list .leaf-group{min-height:0;width:auto;margin:0;position:absolute;top:24px;right:4px}
+.in-list .leaf-group:after{position:static;transform:none;padding:6px 10px}
+.in-list .folio-leaf{display:none}
+.in-list article{position:relative}
+.in-list article>small:first-child{padding-right:112px}
+.private-reader{width:min(94vw,1500px);max-width:none;max-height:90dvh;overflow:auto;padding:0;color:#fbe6c3;background:#19110e;border:1px solid #dfa66259;overscroll-behavior:contain}
+.private-reader::backdrop{background:#080508cf;backdrop-filter:blur(8px)}
+body:has(.private-reader[open]){overflow:hidden}
+.desk-reading{padding:clamp(24px,3.3vw,58px);background:radial-gradient(ellipse at top,#51332577,transparent 75%)}
+.desk-close{position:sticky;top:10px;float:right;background:#211713;color:#f3d4a1;border:1px solid #e9c68e66;width:42px;height:42px;font:28px/1 var(--ha-serif);cursor:pointer;z-index:5}
+.desk-heading{font:normal clamp(25px,2.4vw,42px)/1.34 var(--ha-serif);padding-right:50px;overflow-wrap:anywhere}
+.desk-context{font:18px/1.72 var(--pen);color:#e3cba6;margin:14px 0 32px;white-space:pre-line;overflow-wrap:anywhere}
+.private-reader .leaf-group{clear:both}
+.private-reader[open] .folio-leaf{animation:unfold-leaf .68s cubic-bezier(.16,.73,.25,1) both;transform-origin:left}
+.private-reader[open] .folio-leaf:first-child{transform-origin:right}
+.private-reader[open] .folio-leaf:nth-child(3){animation-delay:.12s}
+@keyframes unfold-leaf{from{opacity:0;transform:rotateY(-53deg) translateY(32px)}}
+.read-more{display:block;width:max-content;max-width:100%;font:18px var(--ha-serif);color:#efc687;border-bottom:1px solid #b09069;padding:10px 0;margin:36px auto 0}
+.ledger-prologue{color:#eccaa1;font:clamp(18px,1.6vw,30px)/1.9 var(--pen);margin:14px 0 40px}
+#saved-works .ledger{display:block}
+.ledger-year{color:#f6d6a9;font:clamp(68px,9vw,140px)/1 Baskervville,serif;letter-spacing:-.08em;border-top:1px solid #dfbe9538;padding:20px 0}
+.ledger-year i{font-size:.52em;letter-spacing:-.05em;display:inline-block;margin-left:.38em;rotate:-8deg;color:#a5c5d1}
+.ledger-row{position:relative;display:grid;grid-template-columns:17% 24% 1fr;gap:11px;margin-left:12%;padding:30px 0 40px 5%;border-left:1px solid #dbbd8f51;align-items:baseline}
+.ledger-row:before{content:'✦';position:absolute;top:30px;left:-8px;color:#e9c386;background:#190f0c}
+.ledger-row time{color:#b4d5db;font:17px var(--ha-serif)}
+.ledger-row a{grid-column:3;overflow-wrap:anywhere}
+.ledger-row small{overflow-wrap:anywhere}
+#saved-works .ledger-row blockquote{font:clamp(21px,1.8vw,32px)/1.7 var(--ha-serif);overflow-wrap:anywhere}
+@media(max-width:850px){
+ .desk-reading .leaf-group{flex-direction:column;gap:18px}
+ .ledger-row{margin-left:8px;grid-template-columns:1fr;padding-left:26px}
+ .ledger-row a{grid-column:1}
+ .index-toggle{padding:8px;font-size:14px}
+ .file-title i{display:none}
+}
+@media(max-width:600px){
+ .saved-grid button.leaf-group{min-height:205px}
+ button .folio-leaf{padding:16px 10px}
+ button .leaf-lines{font-size:15px}
+ button .leaf-name{font-size:18px;margin:12px 0}
+ button .leaf-type{font-size:12px;letter-spacing:0}
+ button .draft-num{display:none}
+ button.leaf-group:after{bottom:-9px;font-size:14px;padding:7px 10px}
+ .leaf-type{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.private-reader[open] .folio-leaf{animation:none}.folio-leaf{transition:none}}
+
+
+.folio-leaf:before{content:"";position:absolute;inset:0;background:url(paper.webp) center/cover;opacity:.055;pointer-events:none;mix-blend-mode:multiply}
+.folio-leaf:nth-child(3):before{background-image:url(archive-recent-rain.webp);opacity:.23;mix-blend-mode:screen}
+button .folio-leaf:after{content:'✧';position:absolute;font:100px/1 Georgia,serif;bottom:.1em;right:.14em;opacity:.13}
+.folio-leaf .draft-num{font-style:italic}
+.ledger-row small{min-width:0}
+.ledger-row blockquote{margin:0}
+button .leaf-type{min-height:1.7em}
+#saved-works article:only-child{max-width:960px;margin:auto;width:100%}
+@media(max-width:600px){.file-title span{font-size:14px}.file-title h2{font-size:24px}.index-toggle{font-size:13px;padding:6px}}

@@ -1,0 +1,216 @@
+:root{--night:#101029;--paper:#fff2ce;--gold:#ffc566;--hair:#ffecbd38}
+body{background:#0c0e20;color:var(--paper)}
+header{background:var(--night);position:relative;z-index:2;padding:16px 5%;height:76px}
+header .brand{font-style:italic;font-size:36px;letter-spacing:-.065em}
+header nav a[aria-current]{color:var(--gold)}
+#garden{background:radial-gradient(ellipse at 50% 43%,#291e48 0,#171535 44%,var(--night) 76%);position:relative;overflow:hidden}
+.canopy{position:relative;min-height:640px;height:calc(100svh - 146px);max-height:69vw;max-width:1840px;margin-inline:auto;isolation:isolate}
+.canopy:before,.canopy:after{content:"";position:absolute;inset:8% 10%;border:1px dashed #ffda8429;border-radius:50%;rotate:12deg;pointer-events:none;z-index:-1}
+.canopy:after{rotate:-14deg;inset:12% 7%;border-style:solid;border-color:#ecbbfe1f}
+.festival{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);width:61%;text-align:center;pointer-events:none;z-index:2}
+.festival h1{font:400 min(10.4vw,193px)/1 Baskervville,Georgia,serif;letter-spacing:-.081em;text-shadow:0 6px 30px #08092377;white-space:nowrap}
+.festival h1 em{font-style:italic;color:#ff8562;display:inline-block;transform:rotate(-9deg) translate(-.02em,.06em);margin-left:-.04em}
+.festival h1 span{font:400 clamp(24px,2.8vw,49px)/1.4 var(--body);color:#fff0bb;display:block;margin:26px 0 0;letter-spacing:.28em;padding-left:.28em}
+.festival p{color:#f1d4c0;font:clamp(17px,1.38vw,25px)/1.7 var(--pen);margin-top:15px;letter-spacing:.05em}
+.exhibit{display:flex;flex-direction:column;align-items:center;position:absolute;top:var(--y);left:var(--x);width:var(--size);transform:translate(-50%,-50%);z-index:1;outline-offset:6px}
+.exhibit:focus-visible,.program :focus-visible,#cases button:focus-visible{outline:2px dashed var(--dye,#f3c171)}
+.illustration{width:100%;display:block;transition:transform .65s cubic-bezier(.2,.83,.23,1);pointer-events:none}
+.exhibit svg{width:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 11px #0605246b)}
+.exhibit .caption{display:flex;align-items:center;flex-direction:column;justify-content:center;pointer-events:none;gap:5px;position:absolute;top:var(--sy,88%);left:var(--sx,52%);transform:translate(-50%,-7%) rotate(var(--a,-6deg));white-space:nowrap}
+.caption i{font:italic clamp(22px,2.2vw,46px)/1.13 Baskervville,Georgia,serif;color:var(--dye);letter-spacing:-.03em;text-shadow:0 2px 6px #101029,1px 0 4px #101029;background:#10102918}
+.caption i:is([lang=zh],[lang=ja]){font:400 clamp(34px,3.9vw,76px)/1 var(--pen)}
+.caption i[lang=fa]{font:34px/1.12 "Times New Roman",serif}
+.caption>span{font:15px/1.6 var(--body);letter-spacing:.05em;color:#fff5da;text-shadow:0 1px 5px #111333,0 0 7px #111333;background:#10102988;padding:0 6px;transition:background .3s,color .3s}
+.exhibit:is(:hover,:focus-visible){z-index:4}
+.exhibit:is(:hover,:focus-visible) .illustration{transform:rotate(-6deg) scale(1.105)}
+.exhibit:is(:hover,:focus-visible) .caption>span{color:var(--night);background:var(--dye);text-shadow:none}
+.pos-0{--x:12%;--y:19%;--size:min(25%,43vh);--sx:69%;--sy:78%;--a:-11deg}
+.pos-1{--x:50%;--y:14%;--size:min(13%,20vh);--sx:118%;--sy:34%;--a:6deg}
+.pos-2{--x:85%;--y:19%;--size:min(21%,34vh);--sx:43%;--sy:82%;--a:7deg}
+.pos-3{--x:13%;--y:76%;--size:min(26%,46vh);--sx:91%;--sy:73%;--a:-7deg}
+.pos-4{--x:52%;--y:85%;--size:min(16%,25vh);--sx:115%;--sy:53%;--a:-4deg}
+.pos-5{--x:86%;--y:74%;--size:min(24%,43vh);--sx:33%;--sy:80%;--a:6deg}
+#illustrations .pos-2[data-id=黄色蝴蝶] i{font-size:clamp(21px,1.83vw,38px)}
+#illustrations .pos-5[data-id=紫木槿] .caption{--sx:45%}
+#illustrations .pos-4[data-id=湖心小岛] .caption{--sx:120%}
+.program{display:flex;align-items:center;justify-content:space-between;margin:0 5%;height:70px;border-top:1px solid var(--hair);font:16px var(--body);color:var(--paper)}
+.program button,.program a{padding-block:11px}
+.program button i{font:22px Georgia;display:inline-block;color:var(--gold);transition:rotate .55s}
+.program button:hover i{rotate:145deg}
+#spread{font:17px Baskervville;color:#f8dba8;letter-spacing:.11em}
+.dust{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.dust span{position:absolute;font:19px Georgia}
+@media(prefers-reduced-motion:no-preference){
+ .illustration,.caption{animation:unfurl .74s calc(.065s * var(--n)) backwards}
+ .exhibit svg{animation:float 6s calc(-1.2s * var(--n)) infinite alternate ease-in-out}
+ .exhibit .wing{animation:flap 3.8s ease-in-out infinite;transform-origin:0 0}
+ .exhibit:hover .wing{animation-duration:1.4s}
+ .roundel{transform-origin:150px 119px;animation:round 94s linear infinite}
+ .dust span{animation:light 4s linear infinite alternate}
+ @keyframes round{to{rotate:360deg}}
+ @keyframes float{to{translate:0 -3%;rotate:2deg}}
+ @keyframes flap{0%,47%,100%{scale:1 1}57%{scale:.66 1}70%{scale:1 1}79%{scale:.79 1}}
+ @keyframes light{from{opacity:.2}to{opacity:.86}}
+ @keyframes unfurl{from{opacity:0;scale:.72;rotate:-9deg;translate:0 15px}}
+}
+main{width:min(87%,1330px)}
+.aisle{display:flex;justify-content:space-between;border-top:1px solid var(--hair)}
+.aisle a{font:16px var(--body);color:#f4cf92}
+#folio{position:relative;isolation:isolate;scroll-margin-top:7px;min-height:74vh}
+#folio:before{content:"";position:absolute;inset:0 -5%;background:radial-gradient(ellipse at 22% 47%,color-mix(in srgb,var(--dye) 20%,transparent),transparent 51%);z-index:-1;transition:.7s}
+#folio .view i,.origin{color:var(--dye)}
+#folio .write{background:var(--dye);color:#161526}
+#folio .write:hover{background:#fff0c5}
+#folio .response button{color:var(--other);border-bottom-color:var(--other)}
+#folio #plate .orbit{stroke:var(--dye)}
+#folio .steps button{color:var(--dye)}
+.atlas-caption{font:italic 20px Baskervville;color:var(--gold);margin-bottom:13px}
+#cases{display:block}
+.family{display:grid;grid-template-columns:23% auto;gap:10px;border-top:1px solid var(--hair);padding:20px 0}
+.family h3{font:400 23px/1.4 var(--body);display:flex;align-items:center;gap:17px;color:var(--dye)}
+.family h3 i{font:italic 20px Baskervville;opacity:.88}
+.family>div{display:flex;flex-wrap:wrap;gap:12px 2vw;align-items:center}
+#cases .family button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:2px;background:none;border:0;padding:6px 12px;transition:background .25s,rotate .25s}
+#cases .family strong{font:400 20px/1.4 var(--body)}
+#cases .family i{font:italic 18px/1.25 Baskervville,serif;color:var(--dye)}
+#cases .family button:is(:hover,:focus-visible,[aria-pressed=true]){background:var(--dye);rotate:-3deg;color:var(--night)}
+#cases .family button:is(:hover,:focus-visible,[aria-pressed=true]) i{color:var(--night)}
+#cases .family i[lang=fa]{font:23px "Times New Roman"}
+.study details:nth-of-type(1){--stripe:#ffac74}
+.study details:nth-of-type(2){--stripe:#ffbada}
+.study details:nth-of-type(3){--stripe:#9fd5fa}
+.study summary{color:var(--stripe);font-size:24px}
+.study details[open] p{border-left:2px solid var(--stripe);padding-left:20px}
+@media(max-width:1040px){
+ .caption>span{font-size:14px}
+ .pos-0{--x:14%;--y:20%;--size:28%}
+ .pos-1{--size:16%;--y:16%;--x:48%}
+ .pos-2{--x:83%;--y:19%;--size:24%}
+ .pos-3{--size:28%;--x:15%;--sx:78%}
+ .pos-4{--size:19%;--x:48%;--sx:116%}
+ .pos-5{--size:27%;--y:76%;--x:85%}
+ .canopy{min-height:715px;max-height:97vw}
+ .family{grid-template-columns:25% 1fr}
+ .family h3{font-size:20px;gap:12px}
+ .family>div{gap:6px}
+}
+@media(max-width:720px){
+ header{height:61px}header .brand{font-size:25px}
+ .canopy{height:calc(100svh - 122px);min-height:610px;max-height:830px}
+ .canopy:before,.canopy:after{inset:5% -27%}
+ .festival{width:96%;top:48%}
+ .festival h1{font-size:16vw}
+ .festival h1 span{margin-top:15px;font-size:clamp(20px,5.5vw,28px);letter-spacing:.21em}
+ .festival p{font-size:16px;margin-top:9px}
+ .caption i,#illustrations .pos-2[data-id=黄色蝴蝶] i{font-size:clamp(15px,3.8vw,21px)}
+ .caption i:is([lang=zh],[lang=ja]){font-size:27px}
+ .caption>span{font-size:13px;letter-spacing:0;background:#101029c9}
+ .pos-0{--x:16%;--y:11%;--size:min(38%,180px);--sx:55%;--sy:85%;--a:-6deg}
+ .pos-1{--x:50%;--y:21%;--size:min(24%,110px);--sx:50%;--sy:89%;--a:1deg}
+ .pos-2{--x:84%;--y:10%;--size:min(35%,175px);--sx:43%;--sy:85%;--a:7deg}
+ .pos-3{--x:16%;--y:72%;--size:min(35%,175px);--sx:60%;--sy:90%;--a:-5deg}
+ .pos-4{--x:50%;--y:85%;--size:min(28%,138px);--sx:50%;--sy:83%;--a:2deg}
+ .pos-5{--x:84%;--y:71%;--size:min(37%,180px);--sx:42%;--sy:82%;--a:4deg}
+ #illustrations .pos-4[data-id=湖心小岛] .caption{--sx:50%}
+ .program{height:61px;font-size:14px}.program button i{font-size:17px}#spread{font-size:14px;letter-spacing:0}
+ #folio{padding:30px 0 52px;min-height:0}
+ .family{display:block;padding:18px 0}
+ .family h3{font-size:20px;gap:14px;margin-bottom:12px}
+ #cases .family button{padding:5px 10px}
+ #cases .family strong{font-size:18px}
+ #cases .family i{font-size:16px}
+ .study summary{font-size:18px}.aisle a{font-size:14px}
+}
+
+.lettering{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:-1;fill:#e9c478;opacity:.34;font:italic 18px Baskervville,serif;letter-spacing:1px;mask-image:linear-gradient(transparent,#000 12%,#000 25%,transparent 43%,transparent 55%,#000 74%,#000)}
+.lettering text+text{fill:#d09fe6}
+#illustrations .exhibit .caption{pointer-events:auto}
+.exhibit .caption i{background:none;text-shadow:0 2px 6px #101029,0 1px 3px #101029,0 -1px 4px #101029}
+#illustrations .pos-3{--sy:82%}
+#illustrations .pos-5{--sy:86%}
+#illustrations .pos-0{--sy:82%}
+#illustrations .pos-2{--sy:87%}
+.festival p{transition:color .32s}
+#folio{scroll-margin-top:clamp(62px,10vh,110px)}
+#folio:before{mask-image:linear-gradient(transparent,#000 24%,#000 80%,transparent)}
+#folio .response{gap:12px 20px}
+#folio .response button i{font-size:20px;color:var(--other);margin-inline:4px}
+#folio .response button{line-height:1.7}
+#folio .response button:hover{background:color-mix(in srgb,var(--other) 12%,transparent)}
+#folio .source{border-left-color:var(--dye)}
+#folio .view h2 i[lang=fa]{font-family:"Times New Roman",serif}
+@media(max-width:1040px){
+ .canopy{height:calc(100svh - 146px);max-height:113vw}
+ .lettering{font-size:21px}
+}
+@media(max-width:720px){
+ .lettering{display:none}
+ #folio{scroll-margin-top:60px}
+ #illustrations .pos-3{--sy:90%}
+ #illustrations .pos-5{--sy:86%}
+ #illustrations .pos-0{--sy:83%}
+ #illustrations .pos-2{--sy:85%}
+ #illustrations .pos-4{--sy:90%}
+ .pos-4{--y:83%}
+ .exhibit .caption i{max-width:34vw;white-space:normal;line-height:1}
+ .exhibit .caption>span{padding-inline:1px;font-size:clamp(12px,3.24vw,16px)}
+ #illustrations .pos-2[data-id=黄色蝴蝶] i{line-height:1;max-width:35vw}
+ .festival p{height:1.75em;margin-inline:auto;max-width:87%;font-size:15px}
+ .festival{top:49%}
+}
+@media(max-width:720px) and (max-height:810px){
+ .exhibit .caption i{font-size:16px}
+ #illustrations .pos-1{--size:min(20%,85px);--y:19%}
+ #illustrations .pos-3{--y:70%}
+ #illustrations .pos-4{--y:81%}
+ #illustrations .pos-5{--y:70%}
+ .festival h1{font-size:min(15vw,75px)}
+ .festival h1 span{font-size:21px;margin-top:10px}
+ .festival p{margin-top:6px}
+}
+@media(max-width:365px){
+ .program{font-size:13px}
+ #spread{letter-spacing:-.06em}
+ header nav{font-size:14px;gap:9px}
+ header .brand{font-size:22px}
+}
+
+@media(max-width:720px) and (max-height:745px){
+ .canopy{min-height:536px}
+ .pos-0,.pos-2,.pos-3,.pos-5{--size:min(31%,129px)}
+ #illustrations .pos-1{--size:min(18%,76px)}
+ #illustrations .pos-4{--size:min(24%,109px);--y:80%}
+ .exhibit .caption i{max-width:35vw}
+ .caption i:is([lang=zh],[lang=ja]){font-size:19px}
+}
+@media(min-width:721px) and (max-width:960px){
+ .program{height:66px}
+ .canopy{min-height:615px}
+ .exhibit .caption>span{font-size:14px}
+ .pos-3{--sx:60%}
+ .pos-5{--x:84%}
+}
+@media(prefers-reduced-motion:reduce){
+ .exhibit:is(:hover,:focus-visible) .illustration,#cases .family button:hover,.program button:hover i{transform:none;rotate:0deg}
+}
+
+
+@media(max-width:365px){
+ #illustrations .pos-2{--x:81%;--a:3deg}
+ #illustrations .pos-5{--x:80%;--a:2deg}
+ #illustrations .pos-5 .caption{--sx:42%}
+ .exhibit .caption>span{font-size:12px}
+}
+@media(min-width:721px) and (max-width:959px){
+ .lettering{height:74%;top:13%;opacity:.24}
+}
+@media(min-width:1041px) and (max-height:800px){
+ .canopy{min-height:550px}
+ .festival h1{font-size:min(10.4vw,19vh)}
+ .festival h1 span{margin-top:2vh}
+ .festival p{margin-top:1vh}
+ .pos-3,.pos-5{--y:73%}
+ .pos-4{--y:84%}
+ .pos-1{--y:13%}
+}
+

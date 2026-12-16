@@ -1,0 +1,106 @@
+.manual-editor{padding:16px 0;color:#b9c9d7}.manual-editor summary{cursor:pointer}.manual-editor label{display:block;margin-top:12px}.manual-editor textarea{width:100%;background:#182531;color:#e7e9e4;padding:12px;border:1px solid #718a9c}.manual-editor button{padding:8px;margin:8px;background:#304355;color:white;border:0;cursor:pointer}
+body[data-phase=draft] {background:#0d161f}
+.night-light {position:fixed;inset:0;width:100%;height:100%;z-index:-3;pointer-events:none}
+body[data-phase=draft]::before {background:linear-gradient(90deg,#060e1c56,transparent 60%),linear-gradient(0deg,#07132420,transparent 70%);mix-blend-mode:normal;z-index:-2}
+body[data-phase=studio] .night-light{display:none}
+body[data-phase=composing] .night-light{opacity:.46}
+body[data-phase=draft] .form-card span {background:linear-gradient(120deg,#152539e8,#0e1a2bcc);backdrop-filter:blur(10px)}
+body[data-phase=draft] .form-card input:checked+span {background:linear-gradient(120deg,#4c3a2fee,#2d2a32ea);border-color:#e6bf87}
+body[data-phase=draft] .form-card:hover span {border-color:#f2d4a7b0}
+body[data-phase=draft] .brief-note,body[data-phase=draft] .privacy,body[data-phase=draft] .options-toggle,body[data-phase=draft] .optional{color:#e0e4ec;text-shadow:0 1px 4px #030918}
+body[data-phase=draft] .threshold-actions .btn:disabled{background:#1521339e;color:#d8d6cc;opacity:.85}
+body[data-phase=draft] .options-panel {background:#101c2de3;padding:16px}
+body[data-phase=draft] .inspiration-cloud button {color:#ffe4b8;text-shadow:0 1px 4px #050a14}
+@media(max-width:980px){body[data-phase=draft]::before{background:#08122262}}
+body[data-phase=draft] .mast {background:#0b131ed9;backdrop-filter:blur(14px)}
+.creation-modes {display:flex;justify-content:center;gap:32px;padding:26px 12px 0}
+.creation-modes a {display:flex;align-items:baseline;gap:10px;font-size:16px;letter-spacing:.05em;padding:8px 4px 12px;border-bottom:1px solid transparent;color:#b6c2ce;transition:color .25s}
+.creation-modes small {font:italic 15px var(--serif);letter-spacing:0}
+.creation-modes a:is(:hover,[aria-current]) {color:var(--gold);border-color:currentColor}
+body:not([data-phase=draft]) .creation-modes,.phase--draft::before,.phase--draft::after {display:none}
+.phase--draft {padding:clamp(30px,6vh,72px) 5vw 56px;min-height:calc(100svh - var(--mast-h) - 85px)}
+.threshold {width:min(1170px,100%)}
+.threshold>.brief-form {margin:0;display:grid;grid-template-columns:1fr 1.05fr;column-gap:clamp(36px,6vw,112px);align-items:center;animation:rise-in .5s ease-out}
+.brief-form>* {grid-column:1;min-width:0}
+.draft-copy h1 {font:400 clamp(32px,3.35vw,54px)/1.35 var(--serif);margin:0;letter-spacing:.015em}
+.draft-copy .lede {font-size:16px;color:#d2d9df;margin:13px 0 28px}
+.writing-field {padding:21px 24px 44px;background:#0c162391;border:1px solid #b5ced336;border-radius:3px;backdrop-filter:blur(8px);transition:border-color .3s,box-shadow .3s}
+.writing-field:focus-within {box-shadow:0 12px 48px #07101661}
+.writing-field textarea {min-height:146px;padding:0;font-size:19px}
+.writing-field textarea::placeholder {color:#a4b1bd}
+.sample-link {right:20px;bottom:16px;font-size:12px}
+.inspiration-cloud {display:flex;flex-wrap:wrap;gap:5px 14px;align-items:center;min-height:44px;color:#dfc499}
+.inspiration-cloud button {border:none;background:none;font:14px var(--serif);padding:6px 0;animation:rise-in .45s both}
+.inspiration-cloud button:hover {text-decoration:underline}
+.brief-form .forms {grid-column:2;grid-row:1/7;align-self:center}
+.forms legend {display:flex;align-items:center;justify-content:space-between;width:100%;padding:0;margin:0 0 19px;color:#f4eee4;letter-spacing:.08em;font:22px var(--serif)}
+.forms legend small {color:#c7d0d8;font:12px var(--sans);letter-spacing:0}
+.form-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.forms .form-card {position:relative;cursor:pointer;letter-spacing:0;margin:0}
+.form-card input {position:absolute;appearance:none;right:15px;top:16px;z-index:1;margin:0;border:1px solid #ffffff52;width:15px;height:15px;border-radius:50%;cursor:pointer}
+.form-card input:checked {background:var(--gold);box-shadow:inset 0 0 0 3px #1a2532;border-color:var(--gold)}
+.form-card span {display:flex;height:100%;flex-direction:column;gap:6px;min-height:148px;padding:16px 19px 18px;background:linear-gradient(130deg,#253645b0,#15202bb0);border:1px solid #b4c5d32b;border-radius:4px;transition:background .4s,border-color .35s,transform .35s}
+.form-card svg {width:46px;height:33px;fill:none;stroke:#d2b582;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;transition:transform .5s}
+.form-card b {font:400 18px var(--serif);color:#f4eee4}
+.form-card em {font:italic 14px var(--serif);color:#bbc9d6}
+.form-card small {font:12px/1.6 var(--sans);color:#a2b2c3}
+.form-card:hover span,.form-card input:checked+span {border-color:#dec596ad;background:#57483047}
+.form-card:hover svg,.form-card input:checked+span svg {transform:translateY(-2px) scale(1.1);stroke:#ffdfa9}
+.form-card input:focus-visible+span {outline:2px solid var(--gold)}
+.options {grid-row:4;margin:0}
+.options-toggle {padding:10px 0 14px}
+.options-panel {grid-template-columns:1fr;gap:13px;padding:18px 0 8px}
+.threshold-actions {grid-row:5;margin-top:22px;gap:18px}
+.brief-note {color:#adb9c4;font-size:12px}
+.poem-card[data-form=classical] .poem-body {letter-spacing:.18em;line-height:2.3}
+.poem-card[data-form=haiku] .poem-body {font-family:"Yu Mincho",serif;letter-spacing:.1em;line-height:2.4}
+.poem-card[data-form=aphoristic] .poem-body {font-size:1.5em;line-height:2.2}
+.poem-card[data-form=prose] .poem-body {max-width:48ch;line-height:1.9}
+.poem-card[data-form=sonnet] .poem-body {font-size:17px;font-style:italic}
+.poem-card .poem-body {overflow-wrap:anywhere}
+@media(max-width:980px) {
+  .threshold>.brief-form {grid-template-columns:1fr;max-width:680px;margin:auto}
+  .brief-form .forms {grid-column:1;grid-row:4;margin:12px 0}
+  .options {grid-row:5}
+  .threshold-actions {grid-row:6}
+  .writing-field textarea {min-height:110px}
+}
+@media(max-width:580px) {
+  .phase--draft {padding:34px 18px}
+  .creation-modes {gap:20px;padding-top:12px}
+  .creation-modes a {flex-direction:column;gap:5px;font-size:15px}
+  .creation-modes small {font-size:13px}
+  .draft-copy h1 {font-size:clamp(25px,7.5vw,34px)}
+  .draft-copy .lede {margin:10px 0 18px;font-size:14px}
+  .forms legend {font-size:18px;letter-spacing:0;flex-wrap:wrap}
+  .forms legend small {font-size:11px}
+  .form-cards {gap:8px}
+  .form-card span {min-height:130px;padding:12px}
+  .form-card b {font-size:15px}
+  .form-card small {font-size:11px}
+  .form-card em {font-size:12px}
+  .threshold-actions {gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.poem-card[data-tone=rain]{--wash:#22415c;--leaf:#101a26}
+.poem-card[data-tone=leaf]{--wash:#375854;--leaf:#0d211e}
+.poem-card[data-tone=snow]{--wash:#556778;--leaf:#182331}
+.poem-card[data-tone=amber]{--wash:#74432b;--leaf:#251814}
+.poem-card[data-tone=ink]{--wash:#403341;--leaf:#1d1820}
+.poem-card[data-tone]{background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--wash) 62%,transparent),transparent 85%),var(--leaf);border-color:#c6bb9a40}
+.poem-card[data-form=classical]{background:linear-gradient(150deg,#30291ef2,#151711eb),url(paper.webp) center/cover}
+.poem-card[data-form=classical] .poem-title{letter-spacing:.15em}
+.poem-card[data-form=classical] .poem-title::after{content:'詩';font:16px/1.4 SimSun,serif;display:inline-block;vertical-align:top;padding:1px 3px;color:#dc8068;border:1px solid currentColor;transform:rotate(-5deg);margin:5px 0 0 12px}
+.poem-card[data-form=haiku] .poem-body{margin:auto 0;padding:20px 0 32px;text-align:center}
+.poem-card[data-form=haiku] .poem-title{text-align:center;font-size:31px}
+.poem-card[data-form=aphoristic] .poem-body{margin:auto 0;padding:28px 0}
+.poem-card[data-form=prose] .poem-title,.poem-card[data-form=sonnet] .poem-title{font-family:var(--serif);font-style:italic;letter-spacing:0}
+.poem-card[data-form=sonnet] .poem-gap+.line{padding-left:1em}
+.poem-card[data-form=prose] .poem-body .line{line-height:1.7}
+.poem-card .poem-title{overflow-wrap:anywhere}
+.poem-card .line:not([role=button]){animation:ink-in .65s ease-out both;animation-delay:calc(var(--line,0)*55ms)}
+@keyframes ink-in{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.manual-editor summary{font-size:14px;line-height:1.7}
+.manual-editor button{font-size:13px}
+@media(prefers-reduced-motion:reduce){.poem-card .line:not([role=button]){animation:none}}
+.version-doc-body mark{color:#ffe3b7;background:#926a3a48;border-bottom:1px solid #d4ad74}

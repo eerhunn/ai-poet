@@ -1,0 +1,195 @@
+#study{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;--look:0;transition:filter 1s}
+#study canvas,#study .dust{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s ease-out}
+#study .skyline{transform:scaleX(1.03) translateX(calc(var(--look)*-10px))}
+#study .interior{transform:scaleX(1.04) translateX(calc(var(--look)*19px))}
+.drape{position:absolute;top:-4%;bottom:-6%;left:-2%;width:12%;background:repeating-linear-gradient(97deg,#0b0b19 1%,#2b2538 10%,#776174 14%,#262034 18%,#0c0b19 25%);opacity:.83;clip-path:polygon(0 0,100% 0,76% 33%,54% 72%,77% 100%,0 100%);animation:curtain-breath 10s ease-in-out infinite alternate;transform-origin:top left}
+.drape.right{left:auto;right:-2%;scale:-1 1;animation-delay:-6s}
+@keyframes curtain-breath{to{transform:skewX(-2deg) scaleX(.89)}}
+.dust{background:radial-gradient(circle at 25% 75%,#ffdd9a 0,transparent 1.6px) 0 0/137px 169px,radial-gradient(circle at 67% 18%,#fee7aa 0,transparent 1.2px) 0 0/181px 134px;opacity:.43;animation:motes 26s infinite linear}
+@keyframes motes{to{background-position:137px -169px,0 -134px}}
+body[data-phase=draft]::before{z-index:-1;background:linear-gradient(90deg,#08081a4d,#080d22a6 18%,#080b1c7d 39%,transparent 48%,transparent 52%,#050b204d),linear-gradient(#04071251,transparent 35%,#06071630)}
+body[data-phase=studio] #study{filter:blur(10px) brightness(.46)}
+body[data-phase=composing] #study{filter:blur(8px) brightness(.55)}
+body[data-phase=draft] .mast{background:linear-gradient(#060817d9,#070d1d82)}
+.wordmark::after{content:"✦";font-size:.55em;vertical-align:top;color:#ffe0a1;margin-left:.24em}
+#draft{padding:clamp(24px,4.4vh,54px) 8vw 76px}
+.threshold{width:min(1460px,100%)}
+.threshold>.brief-form{grid-template-columns:1fr 1fr;gap:0 clamp(110px,11.4vw,220px);align-items:center}
+.draft-copy{text-shadow:0 2px 12px #090817}
+#draft #draft-title{font:400 clamp(24px,2.2vw,40px)/1.65 var(--serif);letter-spacing:.02em}
+#draft-title span{display:block;font:normal clamp(42px,4.4vw,79px)/1 var(--serif);letter-spacing:-.065em;margin-bottom:22px}
+#draft-title i{color:#ffce95;font-weight:400}
+#draft .lede{color:#e3d9ce;margin:10px 0 20px;transition:opacity .6s}
+.has-lines #draft .lede{opacity:.65}
+#draft .writing-field{background:linear-gradient(95deg,#080d1c72,#0a102036);padding:16px 15px 38px;border:0;border-radius:0;border-bottom:1px solid #f0c69699;backdrop-filter:blur(5px);transition:.6s}
+#draft .writing-field:focus-within{background:#101529ba;box-shadow:0 20px 55px #08101f40}
+#draft .writing-field textarea{font:clamp(21px,1.55vw,28px)/1.75 var(--serif);min-height:115px;resize:vertical;color:#fffae8}
+#draft .writing-field textarea::placeholder{color:#e0d7c9}
+#draft .sample-link{font-size:14px;color:#eacb9e;bottom:7px}
+#draft .inspiration-cloud{justify-content:space-evenly;min-height:48px}
+#draft .inspiration-cloud button{font:17px KaiTi,var(--serif);transition:transform .42s;text-shadow:0 1px 5px #030512,0 0 10px #040418}
+#draft .inspiration-cloud button:nth-child(even){translate:0 4px}
+#draft .inspiration-cloud button:hover{transform:translateY(-5px);color:white}
+.options-toggle,.brief-note,.threshold-actions,.forms legend{text-shadow:0 1px 8px #030718,0 0 6px #090720}
+#draft .threshold-actions{margin-top:14px}
+#draft .brief-note,#draft .privacy,#draft #form-state{font-size:13px;color:#f9eddf}
+#draft .btn{text-shadow:none;font-size:16px}
+#draft .forms{position:relative;min-width:0;margin:0}
+#draft .form-card{--tone:#345856;--accent:#a4e0cb}
+#draft .form-card:nth-child(2){--tone:#644654;--accent:#ffc7c1}
+#draft .form-card:nth-child(3){--tone:#77512d;--accent:#ffcd86}
+#draft .form-card:nth-child(4){--tone:#294772;--accent:#a2d2ff}
+#draft .form-card:nth-child(5){--tone:#692938;--accent:#ffb6a5}
+#draft .form-card:nth-child(6){--tone:#382f53;--accent:#dacaff}
+#draft .form-card span{isolation:isolate;position:relative;overflow:hidden;border-radius:1px;background:linear-gradient(118deg,color-mix(in srgb,var(--tone) 58%,#0c1021ad),#0e1222e6);padding:16px;min-height:clamp(132px,16svh,184px);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+#draft .form-card span:after{content:'';position:absolute;inset:0;background:url(paper.webp) center/cover;mix-blend-mode:soft-light;opacity:.21;z-index:-1}
+#draft .form-card svg{stroke:var(--accent)}
+#draft .form-card b{font-size:clamp(16px,1.28vw,24px);font-weight:400}
+#draft .form-card em{font-size:clamp(14px,1.1vw,22px);color:var(--accent)}
+#draft .form-card small{font-size:13px;color:#e1dfdb}
+#draft .form-card:is(:hover,:focus-within) span{transform:translateY(-4px);border-color:var(--accent)}
+#draft .form-card input:checked+span{background:linear-gradient(125deg,var(--tone),#181423ed);border-color:var(--accent);box-shadow:inset 0 0 0 4px #09101b,0 9px 27px #0003}
+#draft .form-card input:checked{background:var(--accent)}
+.verse-proof{position:absolute;left:0;top:calc(100% + 12px);text-shadow:0 1px 6px #000;display:block;width:100%;font:18px/1.65 KaiTi,var(--serif);color:#fff3d0;pointer-events:none}
+.verse-proof:lang(en){font:italic 18px var(--serif)}
+.verse-proof:lang(ja){letter-spacing:.08em}
+#studio .studio{max-width:1280px}
+#studio .stage-kicker{font:italic clamp(30px,3.15vw,60px)/1.15 var(--serif);letter-spacing:-.04em}
+#studio .stage-core p{font-size:17px}
+#studio .poem-card{border-radius:1px;padding:clamp(22px,3vw,55px);padding-bottom:24px;box-shadow:0 26px 62px #05041288,0 0 0 5px #171421,0 0 0 6px #cbbd9838}
+#studio .poem-card:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#081325ff,transparent),url(archive-recent-rain.webp) 50% 60%/cover;mix-blend-mode:luminosity;opacity:.22}
+#studio .poem-card[data-tone=amber]:before,#studio .poem-card[data-form=sonnet]:before{background-image:linear-gradient(#281421,transparent),url(archive-closing-paper.webp)}
+#studio .poem-card[data-tone=leaf]:before,#studio .poem-card[data-tone=snow]:before,#studio .poem-card[data-form=haiku]:before{background-image:linear-gradient(#122326,transparent),url(archive-recent-tree.webp)}
+#studio .poem-card[data-form=classical]:before,#studio .poem-card[data-form=aphoristic]:before{background-image:url(paper.webp)}
+#studio .poem-card[data-form=sonnet]{background:linear-gradient(125deg,#47222b,#21151b)}
+#studio .poem-card[data-form=haiku]{background:linear-gradient(130deg,#354044,#121824)}
+#studio .poem-card[data-form=classical]{background:linear-gradient(142deg,#34423d,#111e22)}
+#studio .poem-card[data-form=prose]{background:linear-gradient(120deg,#4e352d,#201922)}
+#studio .poem-body{font-size:clamp(20px,1.6vw,26px)}
+#studio .poem-card[data-form=aphoristic] .poem-body{font-size:clamp(24px,2vw,36px)}
+#studio .poem-title{font-weight:400;margin:26px 0 22px}
+#studio .poem-meta{border-bottom:1px solid #eee1c544}
+#studio :is(.poem-role,.poem-form,.line-toggle,.stage-core .link,.rail-kicker,.tool-label,.proto-note,.quick,.btn--outline,.mode-btn,.link,.rail-label,.save-note,.brief-strip-meta,.brief-strip .link,.source-meta dt,.source-meta dd,.tool summary span){font-size:14px}
+#studio :is(.poem-role,.poem-form,.line-toggle,.brief-strip-meta,.save-note,.demo-note){color:#e8d8c0}
+#studio .demo-note{font-size:12px}
+#studio .poem-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.edit-leaf{font:16px var(--serif);background:transparent;border:0;padding:8px 0;color:#ffdc9c}
+.edit-leaf:hover{color:white}
+#studio .line.kept{text-decoration:underline;text-decoration-color:#f9c780;text-decoration-thickness:1px;text-underline-offset:6px}
+#studio .rail-head{align-items:center}
+#studio .craft-rail,#studio .source-rail{background:linear-gradient(145deg,#28202a,#10121c);scrollbar-color:#bc9772 #100d17}
+#studio .craft-rail summary{font-size:16px}
+#studio .craft-rail textarea{font-size:16px}
+#drawer-backdrop{background:#02051155;backdrop-filter:blur(2px)}
+.postmark{position:fixed;z-index:77;bottom:14%;left:50%;width:235px;height:135px;pointer-events:none;color:#49311b;background:linear-gradient(25deg,#e9cea0,#fff2d9);text-align:center;transform:translateX(-50%);box-shadow:0 10px 60px #0a0613af;animation:post 1.64s both}
+.postmark:before{content:'';position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 68%);background:#d4ae78;transform-origin:top;animation:fold .7s both}
+.postmark:after{content:'✦';position:absolute;top:48%;left:42%;border-radius:50%;width:38px;height:38px;color:#fcd193;background:#912f22;box-shadow:inset 0 0 0 4px #69291e,0 3px 8px #4e181c75;line-height:38px;animation:rise-in .25s .57s both}
+.postmark span{position:absolute;bottom:8px;left:0;right:0;font-size:14px}
+@keyframes post{0%,100%{opacity:0;translate:0 32px}20%,75%{opacity:1;translate:none}}
+@keyframes fold{from{transform:perspective(600px) rotateX(180deg)}}
+@media(min-width:768px){
+  #studio .brief-strip{gap:15px}
+  #studio .brief-strip-main{flex:1}
+  #studio .tools-trigger{display:inline-flex}
+  #studio .poem-card[data-form=classical] .poem-body:not(:has(.line:nth-of-type(10))){writing-mode:vertical-rl;align-self:center;max-height:15em;max-width:100%;overflow:auto;letter-spacing:.2em;margin:0 auto 12px}
+  #studio .poem-card[data-form=classical] .poem-gap{width:.8em;height:auto}
+}
+@media(max-width:980px){
+  .threshold>.brief-form{grid-template-columns:minmax(0,1fr);gap:0}
+  #study{filter:brightness(.56)}
+  #draft{padding:32px 7vw 70px}
+  #draft .forms{margin:20px 0 45px}
+  #draft .writing-field{background:#080f21a3}
+  #draft-title span{font-size:clamp(36px,8.4vw,57px)}
+  #draft #draft-title{font-size:clamp(20px,4.6vw,31px)}
+  .verse-proof{font-size:15px}
+}
+@media(max-width:767px){
+  #studio .demo-note{position:static;font-size:12px}
+  #studio .poems{gap:34px}
+  #studio .stage-actions{flex-wrap:wrap;gap:5px 13px}
+  #studio .stage-actions .link{font-size:13px}
+  #studio .stage-actions .btn{font-size:14px;padding:6px;white-space:nowrap}
+  #studio .craft-rail,#studio .source-rail{background:transparent}
+  #draft .form-card span{padding:12px 10px;min-height:132px}
+  #draft .form-card b{font-size:15px}
+  #draft .form-card small,#draft #form-state{font-size:12px}
+  #draft .form-card em{font-size:13px}
+  #draft .forms{margin-bottom:50px}
+  #draft .inspiration-cloud button{font-size:15px}
+  #draft .threshold-actions{flex-wrap:wrap}
+  #draft .forms legend{gap:5px}
+  #draft .form-card span{padding:12px 8px}
+  #draft .form-card input{right:10px}
+  #draft .form-card b{letter-spacing:0}
+  #draft .form-card small{line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){.postmark{display:none}}
+
+
+#draft #draft-title{max-width:none}
+#draft-title span{font-size:clamp(35px,3.85vw,79px);white-space:nowrap}
+#draft .writing-field textarea{height:clamp(110px,14vh,160px);padding:0}
+#study .drape.right{transform-origin:top center}
+#draft #draft-title{margin:0}
+@media(min-width:981px) and (max-height:810px){
+  #draft{padding-top:26px;padding-bottom:50px}
+  #draft #draft-title{font-size:clamp(22px,1.92vw,34px)}
+  #draft-title span{margin-bottom:14px}
+  #draft .form-card span{min-height:124px;padding:11px 14px;gap:5px}
+  #draft .lede{margin-bottom:12px}
+  .creation-modes{padding-top:12px}
+  #draft .threshold-actions{margin-top:5px}
+}
+@media(max-width:980px){
+  #draft-title span{font-size:clamp(32px,8.5vw,56px)}
+  #draft .writing-field textarea{height:120px;min-height:100px}
+  #draft .writing-field{padding-bottom:42px}
+  #draft .draft-copy,#draft .inspiration-cloud,.options{position:relative}
+  #draft .verse-proof{font-size:15px;max-height:48px;overflow:auto}
+  #study .interior{opacity:.6}
+}
+@media(min-width:1080px){
+  .studio:is(.is-tools-open,.is-source-open) .poem-area{width:calc(100vw - 455px);max-width:1200px;position:fixed;top:8%;left:30px;bottom:5%;padding:20px;overflow-y:auto;z-index:47;pointer-events:none;scrollbar-width:thin}
+  .studio.is-source-open .poem-area{left:auto;right:30px}
+  .studio:is(.is-tools-open,.is-source-open) .poem-area .poems{grid-template-columns:1fr;max-width:680px;margin:auto}
+  .studio.is-tools-open:has(.mode-btn[data-poem-target="1"].is-active) .poem-card[data-poem="2"],
+  .studio.is-tools-open:has(.mode-btn[data-poem-target="2"].is-active) .poem-card[data-poem="1"],
+  #studio .studio:is(.is-tools-open,.is-source-open) :is(.brief-strip,.poem-actions,.stage-actions,.stage-head,.save-note){display:none}
+  #studio:is(.is-tools-open,.is-source-open) .poem-area{pointer-events:auto}
+  .studio:is(.is-tools-open,.is-source-open) .poem-card{height:auto}
+}
+
+
+#version-dialog{background:linear-gradient(125deg,#251922,#131321)}
+#version-dialog .version-dialog-head{position:sticky;top:0;z-index:2;background:#221a23;padding:6px}
+#version-dialog :is(.version-dialog-kicker,.version-dialog-sub,.version-doc-form,.version-doc-op,.version-doc-id,.version-doc-current,time,.version-doc-restore),
+#studio :is(.version-op,.version-id,.version-current,.version-row time,.version-pick,.version-scope-label,.version-compare,.version-note){font-size:14px}
+#version-dialog .version-doc{background:linear-gradient(125deg,#efe1c8,#ddcba8);color:#3d2419;padding:clamp(16px,2.2vw,35px)}
+#version-dialog .version-doc:nth-child(2){background:linear-gradient(115deg,#d6e0da,#becbcb)}
+#version-dialog .version-doc-head{flex-wrap:wrap}
+#version-dialog .version-doc :is(time,.version-doc-op,.version-doc-id,.version-doc-current,.version-doc-form,.version-doc-restore){color:#522d19}
+#version-dialog .version-doc :is(.version-doc-restore,.version-doc-current){border-color:#5d362971}
+#version-dialog .version-doc-restore{min-height:41px}
+#version-dialog .version-doc-body{font:19px/1.9 var(--serif);color:#312218}
+#version-dialog mark{background:#a4562c30;color:#68280f;border-color:#98461c}
+#version-dialog .version-doc-restore:enabled:hover{color:#fff;background:#6c3624}
+#studio .version-row{flex-wrap:wrap;row-gap:8px}
+#studio .version-list{padding-inline:0}
+#studio .version-row time{white-space:nowrap}
+body[data-phase=studio] .version-dialog[open] mark{animation:ink-in .7s both}
+@media(max-width:420px){
+  #studio .stage-actions{gap:4px 10px}
+  #draft .sample-link{position:absolute;right:10px;bottom:6px}
+  #draft .writing-field{padding-bottom:35px}
+}
+
+
+/* The incoming desk opens at the position of the final, illuminated window. */
+
+@media(prefers-reduced-motion:no-preference){
+  .from-city[data-phase=draft] #study{animation:room-light 1.06s cubic-bezier(.19,.8,.21,1)}
+  .from-city[data-phase=draft] .threshold>.brief-form{animation:rise-in .66s .24s both}
+  @keyframes room-light{from{opacity:.1;clip-path:ellipse(11% 24% at 72% 50%);filter:blur(8px)}to{opacity:1;clip-path:ellipse(125% 130% at 72% 50%)}}
+}
+

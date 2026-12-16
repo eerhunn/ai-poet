@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1022">
+<title>AI Poet · The World Within</title>
+<meta name="description" content="穿过城市的万千扇窗，在诗里读一读自己。">
+<link rel="preload" href="baskervville.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="within.css">
+<script defer src="landscape.js"></script><script defer src="metropolis.js"></script>
+<script defer src="nocturne.js"></script><script defer src="voices.js"></script>
+<script defer src="projection.js"></script><script defer src="architecture.js"></script>
+<script defer src="memories.js"></script><script defer src="within.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 52 20"><path d="M0 10H51L40 1M51 10L40 19"/></symbol>
+<symbol id="diamond" viewBox="0 0 30 42"><path d="M15 0Q15 21 30 21Q15 21 15 42Q15 21 0 21Q15 21 15 0" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<main id="film" data-act="0">
+<div id="set" aria-hidden="true"><canvas id="sky"></canvas><canvas id="model"></canvas><canvas id="air"></canvas></div>
+<audio id="song" preload="none" loop></audio>
+<div class="curtain"></div>
+<header>
+<a class="brand" href="./">AI <i>Poet</i><svg><use href="#diamond"/></svg></a>
+<nav aria-label="主导航"><a href="create.html">Create</a><a href="archive.html">Archive</a><a href="literary-lab.html">Literary Lab</a></nav>
+<div class="controls">
+<button id="audio" aria-label="选择本机音频播放，文件不会上传" aria-pressed="false"><span class="equalizer" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span><span lang="en">Local music</span></button>
+<a class="write" href="create.html">开始写诗 <svg><use href="#arrow"/></svg></a>
+</div>
+</header>
+<section class="act overture" aria-label="盛大的世界">
+<div class="mainTitle">
+<div class="overture-tag"><b></b>万家灯火<i>✧</i>各有波澜</div>
+<div class="titles"><div id="foreign" aria-hidden="true"></div><h1 lang="en"><span>The World</span><em>Within</em></h1></div>
+</div>
+<div class="begin"><p>今天，世界上发生了很多事。</p>
+<button data-next="1" class="action">走进城市 <i>Enter the city</i><svg><use href="#arrow"/></svg></button></div>
+</section>
+<section class="act watch" inert aria-label="众目所向">
+<div class="marquee" aria-hidden="true"><i>Fame</i><i>Glamour</i><i>Applause</i></div>
+<div class="aside"><h2 lang="en">Out of the spotlight</h2>
+<p>有些人看起来只是安静地坐着。<br>却已经在心里，<strong>走完了千山万水。</strong></p></div>
+<div class="alley"><button class="action" data-next="2">离开聚光灯 <i>Beyond the lights</i><svg><use href="#arrow"/></svg></button></div>
+</section>
+<section class="act windows" inert aria-label="万千扇窗">
+<div id="addresses" role="group" aria-label="十八扇窗，各有一段心事"></div>
+<div class="quiet">万千灯火<span>各有心事</span></div>
+<div id="windowLabel"><h2 lang="en">A million <i>windows.</i></h2><p id="invite">停在窗前，读一句心事。轻点进入。</p></div>
+<div class="beside" hidden><small id="language"></small><p id="original" dir="auto"></p><p id="translation"></p><button id="walk" class="action">走进这扇窗<svg><use href="#arrow"/></svg></button></div>
+</section>
+<section class="act room" inert aria-label="窗里的记忆">
+<button class="reselect" data-next="2"><svg><use href="#arrow"/></svg>返回选窗</button>
+<div id="private"><p id="inscription" dir="auto"></p><p id="meaning"></p></div>
+<div id="objects" role="group" aria-label="触碰一件物品，展开记忆"></div>
+<button class="action unfold" data-next="4">展开记忆 <i>Inside a life</i><svg><use href="#arrow"/></svg></button>
+</section>
+<section class="act universe" inert aria-label="一个人的内心世界">
+<button class="reselect" data-next="2"><svg><use href="#arrow"/></svg>返回选窗</button>
+<div class="verse">
+<blockquote id="stanza">
+<div class="silence"><p>我什么也不是。</p><p>我永远也成不了什么。</p><p>我也不能指望成为什么。</p></div>
+<p class="pivot">除此之外，</p>
+<p class="dream"><span>我心中拥有</span><strong>世界上所有的梦。</strong></p>
+</blockquote>
+<blockquote id="portuguese" lang="pt" hidden>
+Não sou nada.<br>Nunca serei nada.<br>Não posso querer ser nada.<br><i>À parte isso, tenho em mim</i><strong>todos os sonhos do mundo.</strong>
+</blockquote>
+<div class="credits"><cite>费尔南多·佩索阿《烟草店》</cite><small lang="pt">Álvaro de Campos · Tabacaria</small>
+<button id="translate" aria-pressed="false">中文试译 · 看原文</button></div>
+</div>
+<button id="replay" aria-label="重看诗句">↻　重读</button>
+<button data-next="5" class="action return">回望万家灯火 <i>Look back</i><svg><use href="#arrow"/></svg></button>
+</section>
+<section class="act lit" inert aria-label="万千个世界">
+<div class="epigraph"><p>见自己，见天地，见众生。</p><cite>王家卫电影《一代宗师》</cite></div>
+<button id="blank" data-next="6" aria-label="点亮你的窗"><span></span><em>And yours?</em>这一扇窗，留给你。</button>
+<button data-next="2" class="another">再看一扇窗</button>
+</section>
+<section class="act finale" inert aria-label="写下自己的故事">
+<div class="manifesto"><h2>AI <i>Poet</i></h2><p lang="en">Every inner life is a world worth reading.</p>
+<p>我们读过许多人的故事，<br>却很少用同样的耐心，去读一读自己。</p></div>
+<div class="page"><label for="sentence">这一扇窗，留给你。</label>
+<textarea rows="3" id="sentence" maxlength="120" placeholder="今天，心里发生了什么？"></textarea>
+<p class="wish">AI 陪你把这一刻写成诗。<br>愿你读着读着，认出自己。</p>
+<div class="choices"><a href="create.html">个人创作<i>Direct creation</i></a><a href="explore.html" id="explore">探索式创作<i>Exploratory creation</i></a></div></div>
+</section>
+<footer>
+<div class="chapter"><b id="num">01</b><span id="chapterName" aria-live="polite">The Glittering World</span></div>
+<div class="route" aria-label="选择章节" role="group"></div>
+<div class="transport">
+<button id="pause" aria-label="暂停动态效果" aria-pressed="false">Ⅱ</button>
+<button id="prev" aria-label="上一幕"><svg><use href="#arrow"/></svg></button>
+<button id="next" aria-label="下一幕"><svg><use href="#arrow"/></svg></button></div>
+</footer>
+<noscript>启用 JavaScript 后即可探访城市。也可以从上方导航直接进入创作。</noscript>
+</main>
+</body></html>

@@ -1,0 +1,64 @@
+body{--ha-serif:Baskervville,"Noto Serif SC","Songti SC",SimSun,serif;--pen:KaiTi,STKaiti,"Kaiti SC",var(--ha-serif)}
+.ha-home .ha-title{font:400 clamp(64px,5.3vw,96px)/1.03 Baskervville,Georgia,serif;letter-spacing:-.043em}
+.ha-title span+span{font-style:italic}
+.ha-home .ha-cn{font:400 clamp(36px,2.85vw,52px)/1.36 var(--ha-serif);letter-spacing:.12em}
+.ha-hero .ha-intro{font:18px/1.85 var(--pen)}
+.ha-home .ha-manuscript-poem,.saved-grid blockquote{font:19px/1.68 var(--ha-serif)}
+.ha-home .ha-manuscript-note{font:17px/1.5 var(--pen)}
+.ha-home .ha-file-card{width:178px;right:-2%;line-height:1.36;letter-spacing:.015em}
+.ha-hero-index a em,.saved-grid p,.saved-grid small{font:15px/1.55 var(--sans)}
+.ha-hero-index a span{font:22px/1.3 Baskervville,serif}
+.saved-grid h3,.ha-manuscript h2,.ha-home h3{font:400 26px/1.36 var(--ha-serif)}
+.ha-home .ha-manuscript{transition:translate .7s,rotate .7s,box-shadow .8s}
+.ha-home .ha-manuscript:hover{translate:0 -10px;rotate:2deg;z-index:12;box-shadow:0 30px 58px #0009}
+.ha-photo-frame img,.ha-theme-sheet-photo img{animation:develop 1.55s ease-out;transition:filter .75s}
+.ha-photo-frame:hover img{filter:saturate(1.23) brightness(1.15)}
+dialog[open] .archive-dialog-inner,.ha-view-section,.ha-work-row,.version-body,.poem-body{animation:dry .6s ease-out}
+@keyframes dry{from{opacity:.15;filter:blur(2px);translate:0 5px}}
+@keyframes develop{from{filter:sepia(.9) contrast(.45) brightness(1.5);opacity:.1}}
+@media(min-width:981px) and (max-width:1200px){.ha-home .ha-title{font-size:5.4vw}}
+@media(max-width:690px){
+ .ha-home .ha-title{font-size:clamp(42px,13.9vw,68px)}
+ .ha-home .ha-cn{font-size:32px}
+ .ha-home .ha-file-card{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+body .ha-view-section,body .ha-manuscript{animation:turnPage .54s ease-out;transform-origin:left}
+@keyframes turnPage{from{opacity:.1;transform:perspective(1100px) rotateY(-7deg)}}
+}
+@media(prefers-reduced-motion:reduce){.ha-home .ha-manuscript:hover{translate:none;rotate:none}*{animation:none!important;transition:none!important}}
+
+.ha-home .ha-manuscript-foot{flex-wrap:wrap;row-gap:6px}
+.ha-home .ha-manuscript-foot span{white-space:nowrap}
+.ha-home .ha-paper-scrap{display:none}
+.hx-photo-stamp,.ha-home .hx-feature-stamp,.ha-home .ha-timeline-stamp{min-width:84px;min-height:84px;letter-spacing:.02em}
+.ha-home .ha-book-front span,.ha-book-front em{letter-spacing:.015em;white-space:normal}
+.ha-home .ha-book>span,.ha-home .ha-book>em{letter-spacing:0;line-height:1.1;white-space:nowrap}
+.ha-home .ha-book{height:236px}
+.ha-home .ha-book-front{min-height:236px;min-width:132px}
+@media(max-width:1100px){.mast .issue,.mast .mast-divider{display:none}.ha-home .ha-hero-index a span{font-size:18px}}
+@media(max-width:690px){
+ .ha-home .ha-collage{height:526px;min-height:526px}
+ .ha-home .ha-manuscript{left:56%;width:min(82%,300px);top:50%;min-height:0}
+ .ha-home .ha-hero-index a span{font-size:21px}
+ .ha-home .ha-manuscript-note{line-height:1.42}
+}
+
+.ha-home .hx-capsule-photo .hx-capsule-kicker{bottom:93px}
+.ha-home .hx-capsule-photo strong{bottom:64px}
+.ha-home .hx-capsule-photo .hx-capsule-date{bottom:40px}
+.ha-home .hx-capsule-photo small{bottom:16px;color:#cebca4}
+.ha-home .ha-book-shelf{align-items:flex-end}
+.ha-home .ha-book-shelf .ha-book{padding-inline:9px;min-width:34px;width:15%;flex-shrink:0;align-items:center;gap:8px;justify-content:space-between}
+.ha-home .ha-book-shelf .ha-book>*{margin:0;letter-spacing:0;line-height:1;white-space:nowrap}
+.ha-home .ha-book-shelf .ha-book-spine{font:14px Baskervville,serif}
+.ha-home .ha-book-shelf .ha-book-front{flex:auto;min-width:0;overflow-wrap:anywhere;padding-inline:9px}
+.ha-home .ha-book-shelf .ha-book-front span{letter-spacing:0}
+.ha-home .ha-book-shelf .ha-book-front strong{font-size:20px}
+@media(max-width:360px){.ha-home .ha-title{font-size:13vw}.ha-home .ha-manuscript{left:55%;width:88%}}
+
+
+.ha-work-page .ha-poem-paper .poem-stanza{font-size:clamp(19px,1.55vw,23px)}
+.ha-home .ha-manuscript h2{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ha-home .ha-private-note,.ha-home .ha-stats{color:#b4a38a}
+

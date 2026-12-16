@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08080b">
+  <meta name="description" content="AI Poet Create — 从一句表达开始，写成两首不同的诗。">
+  <title>AI Poet · Create</title>
+  <link rel="preload" href="baskervville.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="create.css">
+  <script defer src="ai-connection.js"></script>
+  <script defer src="archive-store.js"></script>
+  <script defer src="create.js"></script>
+  <link rel="stylesheet" href="integration.css">
+  <script defer src="muses.js"></script>
+  
+  <script defer src="inspiration.js"></script>
+<link rel="stylesheet" href="tidal.css">
+  <script defer src="atmosphere.js"></script>
+  <script defer src="tidal.js"></script>
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+</head>
+<body data-phase="draft">
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="mast" id="mast">
+    <div class="mast-inner">
+      <div class="mast-id">
+        <a class="wordmark" href="./" lang="en">AI Poet</a>
+        <span class="phase-label" lang="en">CREATE / <b id="phase-num">01</b> · <span id="phase-name">表达</span></span>
+      </div>
+      <div class="mast-actions">
+        <nav id="navigation" aria-label="主导航">
+          <a href="create.html" aria-current="page" lang="en">Create</a>
+          <a href="archive.html" lang="en">Archive</a>
+          <a href="literary-lab.html" lang="en">Literary Lab</a>
+        </nav>
+        <button class="model-status" type="button" id="model-status"
+          aria-haspopup="dialog" aria-controls="model-dialog" aria-expanded="false"
+          aria-label="体验模式，未连接模型，打开模型连接设置">
+          <span class="model-status-dot" aria-hidden="true"></span>
+          <span class="model-status-text">体验模式 · 未连接模型</span>
+          <span class="model-status-short">体验</span>
+        </button>
+      </div>
+      <span class="sr-only" id="model-status-live" role="status" aria-live="polite"></span>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>目录</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <nav class="creation-modes" aria-label="创作模式"><a aria-current="page" href="create.html">个人创作 <small>Direct creation</small></a><a href="explore.html">探索式创作 <small>Exploratory creation</small></a></nav>
+<!-- 01 · 表达 -->
+    <section class="phase phase--draft" id="draft" aria-labelledby="draft-title">
+      <div class="threshold">
+        <form class="brief-form" id="brief-form" novalidate>
+          <div class="draft-copy">
+            <h1 id="draft-title"><span lang="en">Somewhere <i>within.</i></span>有些感受，在成为语言之前，<br>已经陪伴了我们很久。</h1>
+            <p class="lede">写下一段记忆，或一句还没说完的话。</p>
+          </div>
+          <div class="writing-field">
+            <span class="field-edge" aria-hidden="true"></span>
+            <label class="sr-only" for="inspiration">你的灵感</label>
+            <textarea id="inspiration" name="inspiration" rows="4"
+              placeholder="此刻，我想起……"
+              aria-describedby="brief-note"></textarea>
+            <button class="sample-link" type="button" id="use-sample">试试一个例子</button>
+          </div>
+
+          <div class="threshold-actions">
+            <button class="btn btn--primary" id="start-btn" type="submit" disabled>
+              开始成诗 <span aria-hidden="true">→</span>
+            </button>
+            <p class="privacy">生成两首不同诗体的作品</p>
+          </div>
+          <p class="brief-note" id="brief-note">写下一句就可以开始。</p>
+
+          <div class="options">
+            <button class="options-toggle" type="button" id="options-toggle"
+              aria-expanded="false" aria-controls="options-panel">
+              心境与创新程度 <span class="optional">可选</span>
+              <span class="chevron" aria-hidden="true">⌄</span>
+            </button>
+            <div class="options-panel" id="options-panel" hidden>
+              <div class="option-field option-field--mood">
+                <label for="mood">情绪 / 氛围</label>
+                <input id="mood" name="mood" type="text" placeholder="可以命名，也可以留空">
+              </div>
+              <fieldset class="option-field option-field--wide">
+                <legend>创新程度</legend>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="innovation" value="traditional"><span>Traditional</span></label>
+                  <label class="chip"><input type="radio" name="innovation" value="balanced" checked><span>Balanced</span></label>
+                  <label class="chip"><input type="radio" name="innovation" value="experimental"><span>Experimental</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+<fieldset class="option-field forms"><legend>选择诗体 <small id="form-state" aria-live="polite">不选时，由 AI 选择两种</small></legend><div class="form-cards"><label class="form-card"><input type="checkbox" name="form" value="classical"><span><b>中国古典诗词</b><em>Classical Chinese Poetry</em><small>字句之间，山水有回声</small></span></label>
+<label class="form-card"><input type="checkbox" name="form" value="haiku"><span><b>日本俳句 / 短歌</b><em>Japanese Haiku</em><small>把一个季节，留在瞬间</small></span></label>
+<label class="form-card"><input type="checkbox" name="form" value="prose"><span><b>西方散文诗</b><em>Western Prose Poem</em><small>让诗意自由穿行于叙述</small></span></label>
+<label class="form-card"><input type="checkbox" name="form" value="free"><span><b>现代自由诗</b><em>Modern Free Verse</em><small>让呼吸决定诗行的长度</small></span></label>
+<label class="form-card"><input type="checkbox" name="form" value="sonnet"><span><b>十四行格律诗</b><em>Sonnet</em><small>在结构中听见情感的转折</small></span></label>
+<label class="form-card"><input type="checkbox" name="form" value="aphoristic"><span><b>微型哲思诗</b><em>Aphoristic Verse</em><small>以最少的字，打开余意</small></span></label></div></fieldset>
+        </form>
+      </div>
+    </section>
+
+    <!-- 02 · 成诗 -->
+    <section class="phase phase--composing" id="composing" aria-labelledby="composing-title" hidden>
+      <div class="compose">
+        <p class="phase-mark"><span>02</span> — 成诗</p>
+        <h2 class="sr-only" id="composing-title">正在成诗</h2>
+        <blockquote class="compose-brief" id="compose-brief"></blockquote>
+
+        <div class="compose-folios" aria-hidden="true">
+          <article class="folio folio--warm">
+            <span class="folio-num">I</span>
+            <h3>第一首诗</h3>
+            <p>第一首</p>
+          </article>
+          <article class="folio folio--cool">
+            <span class="folio-num">II</span>
+            <h3>第二首诗</h3>
+            <p>第二首</p>
+          </article>
+        </div>
+
+        <p class="compose-status" id="compose-status" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span><span id="compose-status-text">正在成诗</span>
+        </p>
+        <div class="status-line" aria-hidden="true"><i></i></div>
+        <button class="link stop-link" id="stop-btn" type="button">停止</button>
+      </div>
+    </section>
+
+    <!-- 03 · 润色 -->
+    <section class="phase phase--studio" id="studio" aria-labelledby="studio-title" hidden>
+      <h2 class="sr-only" id="studio-title">创作结果与润色</h2>
+
+      <div class="studio-tabs" role="tablist" aria-label="创作视图">
+        <button type="button" role="tab" id="tab-poems" aria-selected="true" data-view="poems">双诗</button>
+        <button type="button" role="tab" id="tab-source" aria-selected="false" data-view="source">灵感</button>
+        <button type="button" role="tab" id="tab-tools" aria-selected="false" data-view="tools">修改</button>
+      </div>
+
+      <div class="studio" id="studio-shell" data-mobile-view="poems">
+
+        <aside class="source-rail" id="source-rail" aria-labelledby="source-heading">
+          <div class="rail-head">
+            <p class="rail-kicker" id="source-heading">原始表达</p>
+            <button class="rail-close" type="button" id="close-source" aria-label="关闭原始表达">×</button>
+          </div>
+          <blockquote class="source-quote" id="source-quote">末班车开走后，雨还在站台上等。</blockquote>
+
+          <div class="intent-block">
+            <p class="rail-label">我听见的是</p>
+            <p class="intent-text" id="intent-display">等待里有一点释然。</p>
+            <div class="intent-editor" id="intent-editor" hidden>
+              <label class="sr-only" for="intent-input">修改 AI 的理解</label>
+              <textarea id="intent-input" rows="2"></textarea>
+              <div class="inline-actions">
+                <button class="btn btn--tiny" type="button" id="intent-save">保存</button>
+                <button class="link" type="button" id="intent-cancel">取消</button>
+              </div>
+            </div>
+            <button class="link" type="button" id="intent-edit">改一改</button>
+          </div>
+
+          <dl class="source-meta">
+            <div><dt>情绪</dt><dd id="meta-mood">未命名</dd></div>
+            <div><dt>诗体</dt><dd id="meta-form">不限</dd></div>
+            <div><dt>创新</dt><dd id="meta-innovation">Balanced</dd></div>
+          </dl>
+
+          <div class="supplement">
+            <button class="link" type="button" id="supplement-open">补充一句</button>
+            <div class="supplement-editor" id="supplement-editor" hidden>
+              <label class="sr-only" for="supplement-input">补充一句</label>
+              <textarea id="supplement-input" rows="2" placeholder="还有什么想让它知道的？"></textarea>
+              <div class="inline-actions">
+                <button class="btn btn--tiny" type="button" id="supplement-save">保存补充</button>
+                <button class="link" type="button" id="supplement-cancel">取消</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="privacy rail-privacy">默认私密</p>
+        </aside>
+
+        <div class="brief-strip" id="brief-strip">
+          <div class="brief-strip-main">
+            <span class="rail-kicker">原始表达</span>
+            <p id="brief-strip-quote">末班车开走后，雨还在站台上等。</p>
+          </div>
+          <p class="brief-strip-meta" id="brief-strip-meta">未命名 · 不限 · Balanced</p>
+          <button class="link" type="button" id="open-source">展开手记</button>
+        </div>
+
+        <div class="poem-area" id="poem-area">
+          <header class="stage-head">
+            <p class="stage-kicker" lang="en">One feeling, two poems.</p>
+            <div class="stage-core">
+              <p>同一个核心：<span id="core-text">等待里有一点释然。</span></p>
+              <button class="link" type="button" id="edit-core">改一改</button>
+              <span class="demo-note" id="stage-mode-note">体验模式 · 诗体示例</span>
+            </div>
+          </header>
+
+          <div class="poems" id="poems" data-count="2">
+            <article class="poem-card poem-card--warm" data-poem="1" data-mark="I" aria-labelledby="poem-one-title">
+              <div class="poem-meta">
+                <span class="poem-index">I</span>
+                <span class="poem-role">第一首诗</span>
+                <span class="poem-form" id="poem-one-form">自由诗</span>
+              </div>
+              <h2 class="poem-title" id="poem-one-title" tabindex="-1">末班车</h2>
+              <div class="poem-body" data-poem="1">
+                <span class="line" data-line="0">雨把站牌擦得很亮。</span>
+                <span class="line" data-line="1">我没有走。</span>
+                <span class="poem-gap" aria-hidden="true"></span>
+                <span class="line" data-line="2">远处的车窗，</span>
+                <span class="line" data-line="3">替我亮了一次。</span>
+              </div>
+              <div class="poem-actions">
+                <button class="edit-leaf" type="button" data-leaf="1">润色这首诗　↗</button>
+                <button class="line-toggle" type="button" data-poem="1" aria-pressed="false">选中一行修改</button>
+              </div>
+            </article>
+
+            <article class="poem-card poem-card--cool" data-poem="2" data-mark="II" aria-labelledby="poem-two-title">
+              <div class="poem-meta">
+                <span class="poem-index">II</span>
+                <span class="poem-role">第二首诗</span>
+                <span class="poem-form" id="poem-two-form">散文诗</span>
+              </div>
+              <h2 class="poem-title" id="poem-two-title" tabindex="-1">站台</h2>
+              <div class="poem-body" data-poem="2">
+                <span class="line" data-line="0">末班车开走后，</span>
+                <span class="line" data-line="1">站台像一只没有合拢的手。</span>
+                <span class="poem-gap" aria-hidden="true"></span>
+                <span class="line" data-line="2">雨落在铁轨上，</span>
+                <span class="line" data-line="3">替所有人把话说完。</span>
+              </div>
+              <div class="poem-actions">
+                <button class="edit-leaf" type="button" data-leaf="2">润色这首诗　↗</button>
+                <button class="line-toggle" type="button" data-poem="2" aria-pressed="false">选中一行修改</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="stage-actions">
+            <button class="btn btn--primary" type="button" id="save-btn">保存到档案馆</button>
+            <button class="link" type="button" id="again-btn">再写一首</button>
+            <details class="export-menu" id="export-menu">
+              <summary class="link export-trigger">复制 / 下载</summary>
+              <div class="export-panel" role="group" aria-label="复制与下载当前诗稿">
+                <p class="export-label">复制</p>
+                <div class="export-options">
+                  <button class="export-action" type="button" data-copy="1" id="copy-one">复制第一首</button>
+                  <button class="export-action" type="button" data-copy="2" data-requires-two id="copy-two">复制第二首</button>
+                  <button class="export-action" type="button" data-copy="both" data-requires-two id="copy-both">复制双诗</button>
+                </div>
+                <p class="export-label">TXT</p>
+                <div class="export-options">
+                  <button class="export-action" type="button" data-download="1" id="download-one">下载第一首 TXT</button>
+                  <button class="export-action" type="button" data-download="2" data-requires-two id="download-two">下载第二首 TXT</button>
+                  <button class="export-action" type="button" data-download="both" data-requires-two id="download-both">下载双诗合集 TXT</button>
+                </div>
+              </div>
+            </details>
+            <button class="link tools-trigger" type="button" id="open-tools">修改与工具</button>
+          </div>
+          <p class="save-note" id="save-note">保存作品及修订历史到当前浏览器</p>
+        </div>
+
+        <aside class="craft-rail" id="craft-rail" aria-labelledby="craft-heading">
+          <div class="rail-head">
+            <p class="rail-kicker" id="craft-heading">创作工具</p>
+            <button class="rail-close" type="button" id="close-tools" aria-label="关闭创作工具">×</button>
+          </div>
+
+          <details class="tool" data-tool="revise" open>
+            <summary>修改 <span>当前</span></summary>
+            <div class="tool-body">
+              <p class="tool-context" id="edit-context">整首 I · 当前诗稿</p>
+              <div class="mode-switch" aria-label="选择修改对象">
+                <button class="mode-btn is-active" type="button" data-poem-target="1">I</button>
+                <button class="mode-btn" type="button" data-poem-target="2">II</button>
+              </div>
+              <label class="tool-label" for="revise-input">说说你想怎样改</label>
+              <textarea id="revise-input" rows="3" placeholder="例如：更克制，保留雨的意象……"></textarea>
+              <div class="quick-row">
+                <button type="button" class="quick" data-insert="更克制">更克制</button>
+                <button type="button" class="quick" data-insert="更具体">更具体</button>
+                <button type="button" class="quick" data-insert="保留断行">保留断行</button>
+                <button type="button" class="quick" data-insert="换一个视角">换视角</button>
+              </div>
+              <button class="btn btn--outline" type="button" id="apply-revision">应用修改</button>
+              <button class="link revision-undo" type="button" id="undo-revision" hidden>撤销本次修改</button>
+              <p class="proto-note" id="revise-note" role="status" aria-live="polite">整首修改会替换当前选中的这一首；另一首保持不变。</p>
+            </div>
+          </details>
+
+          <details class="tool" data-tool="form">
+            <summary>形式 <span>对照</span></summary>
+            <div class="tool-body">
+              <div class="form-row"><span>I</span><strong id="form-one">自由诗</strong></div>
+              <div class="form-row"><span>II</span><strong id="form-two">散文诗</strong></div>
+              <p class="proto-note">每首诗尊重你的诗体选择，题材、意象与节奏由表达决定。</p>
+            </div>
+          </details>
+
+          <details class="tool" data-tool="style">
+            <summary>风格与创新 <span>Balanced</span></summary>
+            <div class="tool-body">
+              <p class="tool-label">创新程度</p>
+              <div class="chips chips--small">
+                <button class="chip-btn" type="button" data-level="Traditional">Traditional</button>
+                <button class="chip-btn is-active" type="button" data-level="Balanced">Balanced</button>
+                <button class="chip-btn" type="button" data-level="Experimental">Experimental</button>
+              </div>
+              <p class="tool-label">语气方向</p>
+              <div class="chips chips--small">
+                <button class="chip-btn" type="button" data-style="更克制">更克制</button>
+                <button class="chip-btn" type="button" data-style="更具体">更具体</button>
+                <button class="chip-btn" type="button" data-style="更留白">更留白</button>
+                <button class="chip-btn" type="button" data-style="更实验">更实验</button>
+              </div>
+              <p class="proto-note">这些选择会用于下一次 AI 修改。</p>
+            </div>
+          </details>
+
+          <details class="tool" data-tool="imagery">
+            <summary>意象 <span>5</span></summary>
+            <div class="tool-body">
+              <p class="proto-note">选中诗中已有的意象，可在修改时保留原字词。</p>
+              <div class="image-tags"></div>
+              <button class="btn btn--tiny btn--outline" type="button" id="more-images">寻找相近意象</button>
+              <div class="image-suggestions" id="image-suggestions" hidden></div>
+            </div>
+          </details>
+
+          <details class="tool" data-tool="versions">
+            <summary>版本 <span id="version-summary">—</span></summary>
+            <div class="tool-body">
+              <div class="version-scope">
+                <p class="version-scope-label" id="version-scope-label">当前诗：I</p>
+                <div class="version-scope-switch" aria-label="切换版本历史对应诗歌">
+                  <button class="version-scope-btn is-active" type="button" data-version-poem="1">I</button>
+                  <button class="version-scope-btn" type="button" data-version-poem="2">II</button>
+                </div>
+              </div>
+              <ol class="version-list" id="version-list"></ol>
+              <p class="version-empty" id="version-empty" hidden>还没有版本。</p>
+              <button class="btn btn--tiny btn--outline version-compare" type="button" id="compare-versions" disabled>对比选中版本</button>
+              <p class="proto-note" id="version-note" role="status" aria-live="polite">归档时保存修订历史。</p>
+            </div>
+          </details>
+
+          <p class="craft-note">点击保存到档案馆，保留完整修订历史。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="model-dialog" id="model-dialog" aria-labelledby="model-dialog-title" aria-describedby="model-security">
+    <div class="model-dialog-inner">
+      <header class="model-dialog-head">
+        <p class="model-dialog-kicker">MODEL CONNECTION</p>
+        <button class="model-dialog-close" type="button" id="model-dialog-close" aria-label="关闭模型连接设置">×</button>
+      </header>
+
+      <h2 id="model-dialog-title">连接你的模型</h2>
+      <p class="model-dialog-lede">使用你自己的 API Key。密钥只保留在当前页面内存，刷新或关闭页面即清除。</p>
+
+      <div class="model-presets" role="group" aria-label="服务商预设">
+        <button class="model-preset is-active" type="button" data-preset="deepseek">DeepSeek</button>
+        <button class="model-preset" type="button" data-preset="qwen">通义千问</button>
+        <button class="model-preset" type="button" data-preset="openai">OpenAI</button>
+        <button class="model-preset" type="button" data-preset="custom">自定义</button>
+      </div>
+
+      <form class="model-form" id="model-form" novalidate autocomplete="off">
+        <label class="model-field">
+          <span>API Base URL</span>
+          <input id="model-base" name="modelBase" type="url" inputmode="url"
+            placeholder="https://api.deepseek.com/v1" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="model-field">
+          <span>模型名称</span>
+          <input id="model-name" name="modelName" type="text"
+            placeholder="deepseek-chat" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="model-field model-field--key">
+          <span>API Key</span>
+          <input id="model-key" name="modelKey" type="password"
+            placeholder="只保存在当前页面内存" autocomplete="off" spellcheck="false"
+            aria-describedby="model-security">
+        </label>
+      </form>
+
+      <p class="model-endpoint-hint">本地端点可选：Ollama <code>http://localhost:11434/v1</code> · LM Studio <code>http://localhost:1234/v1</code></p>
+      <p class="model-test-status" id="model-test-status" role="status" aria-live="polite" data-state="idle">尚未连接。填写后先测试连接。</p>
+
+      <div class="model-dialog-actions">
+        <button class="btn btn--outline btn--tiny" type="button" id="model-test" disabled>测试连接</button>
+        <button class="btn btn--primary btn--tiny" type="button" id="model-connect" disabled>连接</button>
+        <button class="link" type="button" id="model-disconnect" hidden>断开连接</button>
+      </div>
+
+      <p class="model-security" id="model-security">测试连接会发送一次极短的 ping 请求，消耗少量 token。原始表达和生成的诗歌会发送到你选择的服务商。API Key 不会写入 localStorage、Cookie、源码或本站服务器日志。</p>
+    </div>
+  </dialog>
+
+  <dialog class="version-dialog" id="version-dialog" aria-labelledby="version-dialog-title">
+    <div class="version-dialog-inner">
+      <header class="version-dialog-head">
+        <p class="version-dialog-kicker">VERSION ARCHIVE</p>
+        <button class="model-dialog-close" type="button" id="version-dialog-close" aria-label="关闭版本查看">×</button>
+      </header>
+      <h2 id="version-dialog-title">版本查看</h2>
+      <p class="version-dialog-sub" id="version-dialog-sub"></p>
+      <div class="version-compare-grid" id="version-compare-grid"></div>
+    </div>
+  </dialog>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

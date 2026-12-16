@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0806">
+  <meta name="description" content="AI Poet 灯下档案馆：收藏诗、手稿、版本与时间中的光。">
+  <title>AI Poet · 灯下档案馆</title>
+  <link rel="preload" href="baskervville.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="archive.css">
+  <noscript>
+    <style>
+      .no-script { display: block; }
+      .archive-app { display: none; }
+    </style>
+  </noscript>
+  <script defer src="archive-store.js"></script><script defer src="archive.js"></script><script defer src="desk.js"></script><script defer src="saved-works.js"></script><link rel="stylesheet" href="saved-works.css">
+<link rel="stylesheet" href="reading.css">
+<link rel="stylesheet" href="folios.css"><script defer src="folios.js"></script>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="mast">
+    <div class="mast-inner">
+      <div class="mast-id">
+        <a class="wordmark" href="./" lang="en">AI Poet</a>
+        <span class="mast-divider" aria-hidden="true"></span>
+        <span class="issue" lang="en">THE AFTERLIGHT ARCHIVE</span>
+      </div>
+      <nav id="archive-nav" aria-label="主导航">
+        <a href="create.html" lang="en">Create</a>
+        <a href="archive.html" lang="en" aria-current="page">Archive</a>
+        <a href="literary-lab.html" lang="en">Literary Lab</a>
+      </nav>
+      <div class="mast-tools">
+        <button class="mast-search" type="button" id="search-open" aria-label="搜索档案" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"></circle><path d="m15.4 15.4 4 4"></path></svg>
+          <span>Search archives…</span>
+        </button>
+        <button class="mast-save" type="button" id="save-open" aria-label="我的收藏">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-3.6-5.5 3.6z"></path></svg>
+        </button>
+        <button class="menu-toggle" type="button" aria-controls="archive-nav" aria-expanded="false">目录</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="saved-works" class="saved-works" aria-label="我的归档作品"></section><div class="archive-app" id="archive-app"></div>
+    <p class="no-script">Archive 需要 JavaScript 才能展示示例档案。</p>
+  </main>
+
+  <footer class="index">
+    <span class="footer-mark" lang="en">AI Poet</span>
+    <p>私人文学档案 · 默认私密</p>
+    <nav aria-label="出版物索引">
+      <a href="create.html" lang="en">Create</a>
+      <a href="archive.html" lang="en" aria-current="page">Archive</a>
+      <a href="literary-lab.html" lang="en">Literary Lab</a>
+    </nav>
+  </footer>
+
+  <dialog class="archive-dialog version-dialog" id="version-dialog" aria-labelledby="version-dialog-title">
+    <div class="archive-dialog-inner">
+      <header class="archive-dialog-head">
+        <p class="dialog-kicker">VERSION SPINE</p>
+        <button class="dialog-close" type="button" id="version-dialog-close" aria-label="关闭版本查看">×</button>
+      </header>
+      <h2 id="version-dialog-title">版本查看</h2>
+      <p class="dialog-sub" id="version-dialog-sub"></p>
+      <div class="version-docs" id="version-docs"></div>
+      <p class="dialog-footnote">本页是设计原型；恢复与继续创作将在后续版本接入。</p>
+    </div>
+  </dialog>
+
+  <dialog class="archive-dialog capsule-dialog" id="capsule-dialog" aria-labelledby="capsule-dialog-title">
+    <div class="archive-dialog-inner">
+      <header class="archive-dialog-head">
+        <p class="dialog-kicker">TIME CAPSULE</p>
+        <button class="dialog-close" type="button" id="capsule-dialog-close" aria-label="关闭时间胶囊">×</button>
+      </header>
+      <h2 id="capsule-dialog-title">提前开启？</h2>
+      <p class="capsule-dialog-copy" id="capsule-dialog-copy"></p>
+      <div class="dialog-actions">
+        <button class="button button--quiet" type="button" id="capsule-cancel">再等等</button>
+        <button class="button button--outline" type="button" id="capsule-confirm">确认开启（演示）</button>
+      </div>
+      <p class="dialog-footnote">这是设计原型，不会真正打开或保存胶囊。</p>
+    </div>
+  </dialog>
+
+  <dialog class="archive-dialog search-dialog" id="search-dialog" aria-labelledby="search-title">
+    <div class="archive-dialog-inner">
+      <header class="archive-dialog-head">
+        <p class="dialog-kicker">ARCHIVE SEARCH</p>
+        <button class="dialog-close" type="button" id="search-dialog-close" aria-label="关闭搜索">×</button>
+      </header>
+      <h2 id="search-title">搜索档案</h2>
+      <form class="search-form" id="search-form" role="search">
+        <label class="sr-only" for="search-input">搜索手稿、主题或诗句</label>
+        <input id="search-input" name="q" type="search" placeholder="诗名、主题或形式…" autocomplete="off" spellcheck="false">
+        <button class="button button--outline" type="submit">查找</button>
+      </form>
+      <p class="search-note">在此浏览器的个人手稿和示例馆藏中查找。</p>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

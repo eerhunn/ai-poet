@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a131a"><title>世界文学意象馆 · Literary Lab · AI Poet</title>
+<link rel="stylesheet" href="museum.css"><link rel="stylesheet" href="bloom.css">
+<script defer src="atlas.js"></script><script defer src="etching.js"></script><script defer src="florilegium.js"></script><script defer src="museum.js"></script>
+</head>
+<body>
+<header><a href="./" class="brand">AI Poet</a>
+<nav aria-label="主导航"><a href="create.html">Create</a><a href="archive.html">Archive</a><a aria-current="page" href="literary-lab.html">Literary Lab</a></nav></header>
+<section id="garden" aria-label="世界文学意象馆">
+<div class="canopy">
+ <div class="festival">
+  <h1>Literary <em>Lab</em><span>世界文学意象馆</span></h1>
+  <p>轻触一幅图，走进它的故事。</p>
+ </div>
+ <div id="illustrations"></div>
+ <svg class="lettering" viewBox="0 0 1440 750" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <path id="top-arc" d="M-75 413C196 314 392 -30 723 137S1200 520 1500 314"/>
+ <path id="bottom-arc" d="M-90 420C218 254 473 745 733 596S1141 175 1490 440"/>
+ </defs>
+ <text><textPath href="#top-arc">　 明月　 ✴　 Daffodils　 ✴　 古池　 ✴　 Νόστος　 ✴　 Mar　 ✴　 蝉の声　 ✴　 Дуб　 ✴　 بلبل　 ✴　 Selva oscura　 ✴　 Albatros　 ✴　 Laberinto</textPath></text>
+ <text><textPath href="#bottom-arc">　 Blaue Blume　 ✴　 飛鳥　 ✴　 Mariposas amarillas　 ✴　 古池　 ✴　 Espejos　 ✴　 The Lake Isle of Innisfree　 ✴　 ἐλαίη　 ✴　 Зима　 ✴　 Biblioteca</textPath></text>
+</svg>
+<div class="dust"  aria-hidden="true"></div>
+</div>
+<div class="program"><button id="turn">换一组意象　<i>↻</i></button><span id="spread" aria-live="polite"></span><a href="#catalogue" id="indexLink">全部 41 个意象　↓</a></div>
+</section>
+<main>
+<div class="aisle"><a href="#garden">↑　回到意象馆</a><a href="#catalogue">按国家与作品查找　↓</a></div>
+<section id="folio" aria-label="意象阅读" tabindex="-1">
+<figure><div id="plate" aria-hidden="true"></div>
+<div class="steps"><button id="prev" aria-label="上一个意象">←</button><span id="number"></span><button id="next" aria-label="下一个意象">→</button></div></figure>
+<article id="leaf" aria-live="polite"></article>
+</section>
+<section id="catalogue"><p class="atlas-caption">World index　/　17 个文学传统</p>
+<div class="filters"><h2>意象索引 <i id="count"></i></h2>
+<select aria-label="选择国家或文学传统" id="tradition"><option value="">全部文学传统</option></select>
+<input type="search" id="query" aria-label="检索意象" placeholder="搜索意象、作品或作者"></div>
+<div id="cases"></div>
+</section>
+<section class="study"><h2>文学实验 <i>Studies</i></h2>
+<details><summary>中国诗学　·　在远近之间</summary><p>从《江雪》的山径走到船头。先写一处没有人迹的远景，再让一个动作落在近处。把形容孤独的字删去，读一遍。</p><a href="create.html?image=孤舟">从孤舟开始 ↗</a></details>
+<details><summary>日本俳句　·　把时间切开</summary><p>读芭蕉的古池，注意水声之前的停顿。选择一个能让人感到季节的事物，用三行容纳眼前的静物、突然的声响和余音。</p><a href="create.html?image=古池">从古池开始 ↗</a></details>
+<details><summary>西方现代诗　·　并置与回声</summary><p>读《荒原》里交错的声音。把一段街头听来的话和一个不相干的梦并排写下，试试用一个重复的词连起两个场景。</p><a href="create.html?image=荒原">从荒原开始 ↗</a></details>
+</section>
+</main><footer>AI Poet　/　Literary Lab <a href="explore.html">前往情绪星图 ↗</a></footer>
+</body></html>
