@@ -658,3 +658,8 @@ h1{font:400 min(8.9vw,12.7svh)/.96 var(--latin);word-spacing:.11em;letter-spacin
  .paths{margin-top:0}
 }
 
+
+/* Link back to the author's homepage */
+.manifesto .portfolio{display:inline-flex;align-items:center;gap:.35em;min-height:44px;margin-top:.5em;color:var(--gold);font:15px var(--song);letter-spacing:.04em;text-decoration:underline;text-decoration-color:#ffdfa580;text-underline-offset:5px;transition:color .3s,text-decoration-color .3s}
+.manifesto .portfolio:hover{color:#fff4dc;text-decoration-color:#fff4dc}
+@media(max-width:520px){header nav .author-link{display:none}}
