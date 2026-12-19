@@ -1,0 +1,95 @@
+/* Keep the shared controls and both creation entries in the same places. */
+.route{width:clamp(180px,17vw,325px)}
+.route:before{inset-inline:22px}
+.route button{width:44px}
+.titles h1 em{margin-left:.57em}
+#film .page{border:0;border-block:1px solid #d9b77285;border-radius:0;outline:0;background:linear-gradient(90deg,transparent,#101428bc 12%,#101428bc 88%,transparent)}
+#film .page:focus-within,.written .page{box-shadow:0 3px 40px #ffc36d17}
+#film[data-act="1"] .curtain{background:linear-gradient(#040819cb,transparent 23%,transparent 67%,#06091bde 91%,#06091b),linear-gradient(90deg,#040a1df5,#05091e9c 32%,transparent 59%);transition:opacity .65s}
+#film[data-act="1"].listening .curtain{opacity:.24}
+#film[data-act="2"] .curtain{background:linear-gradient(#06091fb8,transparent 34%,#06091a99)}
+#film .square>div{animation:none}
+#film:not([data-act="0"]) #set{cursor:default}
+#film[data-act="0"] #set{cursor:pointer}
+.quotation{position:absolute;left:7vw;top:21%;text-shadow:0 2px 12px #070b1e,0 0 33px #080f23;transition:.35s}
+.quotation blockquote{font:400 min(2.02vw,3.8svh)/1.8 var(--song);letter-spacing:.045em}
+.quotation strong{font-size:1.57em;display:block;letter-spacing:.015em;font-weight:400;color:#ffe0a1}
+.quotation cite{display:flex;align-items:center;gap:15px;font:clamp(15px,1.2vw,25px) var(--song);letter-spacing:.09em;margin-top:.8em}
+.quotation cite:before{width:3em;height:1px;content:"";background:#e6c48c}
+.prompt{position:absolute;bottom:calc(var(--foot) + 1.4svh);width:100%;text-align:center;color:#fff1d2;font:clamp(15px,1.2vw,24px)/1.6 var(--song);letter-spacing:.08em;text-shadow:0 2px 8px #000,0 0 24px #06091a;transition:.24s}
+.prompt svg{color:#ffdc95;width:14px;margin-right:14px}
+#people{position:absolute;inset:0}
+#people button{position:absolute;transform:translate(-50%,-28%);min-width:44px;min-height:70px;border-radius:45%;display:flex;justify-content:center;align-items:flex-start;color:#fff6bc;touch-action:manipulation}
+#people button svg{position:absolute;top:30%;height:24px;width:20px;filter:drop-shadow(0 0 4px #ffea9f) drop-shadow(0 0 12px #ffaf00)}
+#people button:before{content:"";position:absolute;top:calc(30% - 6px);width:34px;height:34px;border:1px solid #fdd88a;border-radius:100%;animation:beat 3s infinite}
+#people button:nth-child(2n):before{animation-delay:-1.5s}
+#people button:after{content:attr(data-hint);position:absolute;bottom:105%;min-width:max-content;background:#0a1022dc;padding:7px 12px;font:17px var(--song);color:#ffeac7;opacity:0;transition:.26s}
+#people button:first-child:after{bottom:auto;top:28%;right:95%}
+#people button.heard:before{animation:none;opacity:.42}
+#people button:is(:hover,:focus-visible):after{opacity:1}
+#people button:is(:hover,:focus-visible) svg{transform:scale(1.35)}
+@keyframes beat{0%{transform:scale(.52);opacity:.7}82%,100%{transform:scale(1.45);opacity:0}}
+.listening :is(.quotation,#people,.prompt){opacity:0;visibility:hidden}
+#reading{position:absolute;left:55%;right:4%;top:var(--head);bottom:var(--foot);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;animation:unveil .8s both;text-shadow:0 2px 7px #061020}
+#reading[hidden]{display:none}
+@keyframes unveil{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#reading h2{font:italic min(5.6vw,9svh)/1.1 var(--latin);color:#ffde9e;letter-spacing:-.045em;margin:3svh 0 .2em}
+.thought{font:clamp(16px,1.5vw,28px) var(--song);letter-spacing:.27em;color:#ffda94}
+.verse-text,.echo{white-space:pre-line}
+.verse-text{font:400 min(2.05vw,3.62svh)/1.78 var(--song);margin:4.5svh 0 2svh}
+.echo{font:italic min(1.61vw,3.3svh)/1.65 var(--latin);color:#ebd5be;max-width:24em}
+.echo:is([lang="zh"],[lang="ja"]){font:400 min(1.55vw,3svh)/1.65 var(--song)}
+.next-steps,#reading button{display:flex;align-items:center;gap:.8em;font:clamp(15px,1.23vw,24px)/1 var(--song);min-height:44px}
+.next-steps{margin-top:5svh;gap:2em}
+#reading #back svg{transform:rotate(180deg);width:34px}
+#reading .forward{background:#f7d598;color:#100d21;padding:.8em 1.4em;border-radius:3px;transition:.2s}
+#reading .forward:hover{background:#fff1ca}
+#reading .forward svg{width:32px}
+@media(max-aspect-ratio:1.06){
+  #film[data-act="1"] .curtain{background:linear-gradient(#080d2194,#050c2069 30%,transparent 46%,transparent 72%,#050a1fe0 86%,#04091a)}
+  .quotation{top:calc(var(--head) + 3svh);left:7%}
+  .quotation blockquote{font-size:min(4.35vw,2.65svh)}
+  .quotation strong{font-size:1.29em}
+  .quotation cite{font-size:clamp(14px,2svh,19px);margin-top:.34em}
+  .prompt{bottom:var(--foot);letter-spacing:0;font-size:clamp(13px,3.56vw,21px)}
+  .prompt svg{margin-right:6px}
+  #people button:after{display:none}
+  #reading{left:0;right:0;top:auto;bottom:var(--foot);padding:5svh 7vw 2svh;background:linear-gradient(transparent,#090f20d9 21%,#090f20 95%)}
+  #reading h2{font-size:min(10vw,6.1svh);margin:0}
+  #reading #back{position:fixed;top:var(--head);right:6vw}
+  .thought{margin-top:5px;font-size:min(4vw,2.45svh)}
+  .verse-text{font-size:min(4.75vw,3svh);line-height:1.6;margin:2.1svh 0 1.3svh}
+  .echo,.echo:is([lang="zh"],[lang="ja"]){font-size:min(4.1vw,2.48svh);line-height:1.47}
+  .next-steps{margin-top:2.3svh;gap:1.5em}
+  #reading .forward{padding:.7em .92em}
+  #reading .forward svg{width:22px}
+  @keyframes unveil{from{opacity:0}to{opacity:1}}
+}
+@media(max-width:760px){
+  .route{width:min(60vw,230px)}
+  .route:before{inset-inline:22px}
+  .route button{width:44px}
+}
+@media(max-height:660px) and (max-aspect-ratio:1.06){
+  .quotation{top:var(--head)}
+  .quotation blockquote{line-height:1.55}
+  .prompt{font-size:12px}
+  #reading{padding-bottom:0}
+  .verse-text{margin:1svh 0}
+  .next-steps{margin-top:1svh}
+}
+@media(max-height:525px) and (min-aspect-ratio:1.06){
+  .route{width:32vw}
+  #reading h2{margin:0;font-size:7svh}
+  .thought{display:none}
+  .verse-text{margin:1svh 0;font-size:4svh;line-height:1.52}
+  .echo,.echo:is([lang="zh"],[lang="ja"]){font-size:3.6svh}
+  .next-steps{margin-top:1svh;gap:1.2em}
+  #reading button{font-size:13px}
+  #reading .forward{padding:.5em .8em}
+  #reading .forward svg{width:19px}
+  .prompt{font-size:13px;bottom:var(--foot)}
+  .quotation cite{font-size:13px}
+  .quotation blockquote{line-height:1.55}
+}
+@media(prefers-reduced-motion:reduce){#film *{transition:none;animation:none}}
