@@ -1159,3 +1159,55 @@ body.is-version-open { overflow: hidden; }
     transition-duration: .01ms !important;
   }
 }
+
+/* Teacher evaluation mode */
+.teacher-mode-banner {
+  position: relative;
+  z-index: 30;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 10px var(--page-pad);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  background: linear-gradient(90deg, #1c1710f2, #10131bf2);
+  border-bottom: 1px solid #e6bf8738;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.teacher-mode-banner[hidden] { display: none; }
+.teacher-mode-copy {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
+}
+.teacher-mode-copy strong {
+  color: var(--gold-bright);
+  font-weight: 600;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.teacher-mode-copy span { color: var(--muted); }
+.teacher-exit {
+  margin-left: auto;
+  min-height: 34px;
+  padding: 5px 14px;
+  border: 1px solid #e6bf8755;
+  border-radius: 999px;
+  background: #ffffff0a;
+  color: var(--gold-bright);
+  font: 12px/1.2 var(--sans);
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.teacher-exit:hover { background: #ffffff14; border-color: #e6bf87a8; }
+.teacher-exit:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .teacher-mode-banner { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+  .teacher-exit { margin-left: 0; }
+}

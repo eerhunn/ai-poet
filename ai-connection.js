@@ -19,6 +19,8 @@
   const disconnectButton = $('#model-disconnect');
   const testStatus = $('#model-test-status');
   const presets = $$('.model-preset');
+  const teacherBanner = $('#teacher-mode-banner');
+  const teacherExitButton = $('#teacher-exit');
 
   const PRESETS = {
     deepseek: { baseUrl: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
@@ -57,10 +59,11 @@
   let generationController = null;
   let revisionController = null;
   let lastFocus = null;
+  let teacherMode = false;
 
   function announceConnection() {
     window.dispatchEvent(new CustomEvent('aipoet:connectionchange', {
-      detail: { state, model: connectedModel },
+      detail: { state, model: connectedModel, teacher: teacherMode },
     }));
   }
 
@@ -74,6 +77,17 @@
 
   function setChip(nextState, detail = '') {
     statusButton.classList.remove('is-connected', 'is-testing', 'is-error');
+    if (teacherMode) {
+      statusButton.classList.add('is-connected');
+      const teacherLabel = '课程体验 · 已连接';
+      statusText.textContent = teacherLabel;
+      statusShort.textContent = '课程';
+      statusButton.dataset.state = 'connected';
+      statusButton.setAttribute('aria-label', '课程体验已连接');
+      statusButton.title = teacherLabel;
+      if (statusLive) statusLive.textContent = teacherLabel;
+      return;
+    }
     let full = '体验模式 · 未连接模型';
     let short = '体验';
     if (nextState === 'testing') {
@@ -295,6 +309,14 @@
   }
 
   function disconnect() {
+    if (teacherMode) {
+      try { window.AIPoetTeacher?.clearSession?.(); } catch (_) {}
+      teacherMode = false;
+      if (teacherBanner) teacherBanner.hidden = true;
+      document.body.classList.remove('is-teacher-mode');
+      statusButton.setAttribute('aria-haspopup', 'dialog');
+      statusButton.setAttribute('aria-controls', 'model-dialog');
+    }
     apiKey = '';
     connectedBaseUrl = '';
     connectedModel = '';
@@ -306,6 +328,27 @@
     setChip('disconnected');
     updateActions();
     announceConnection();
+  }
+
+  function initializeTeacherMode() {
+    if (state === 'connected') return false;
+    if (!window.AIPoetTeacher || typeof window.AIPoetTeacher.hasSession !== 'function' || !window.AIPoetTeacher.hasSession()) {
+      return false;
+    }
+    teacherMode = true;
+    apiKey = '';
+    connectedBaseUrl = '';
+    connectedModel = '课程体验';
+    state = 'connected';
+    if (teacherBanner) teacherBanner.hidden = false;
+    document.body.classList.add('is-teacher-mode');
+    statusButton.removeAttribute('aria-haspopup');
+    statusButton.removeAttribute('aria-controls');
+    statusButton.setAttribute('aria-expanded', 'false');
+    setFormDisabled(true);
+    setChip('connected', connectedModel);
+    setTestStatus('课程体验已连接。', 'success');
+    return true;
   }
 
   function normalizeStanzas(value) {
@@ -338,12 +381,7 @@
     }
   }
 
-  function parseGeneration(data) {
-    const content = data?.choices?.[0]?.message?.content;
-    const text = Array.isArray(content)
-      ? content.map((part) => part?.text || '').join('')
-      : content;
-    const payload = extractJson(text);
+  function parseGenerationPayload(payload) {
     const core = String(payload?.core || '').trim();
     const rawPoems = Array.isArray(payload?.poems) ? payload.poems : [];
     if (!core) throw new ConnectionError('INVALID_RESPONSE', '模型没有返回作品核心。');
@@ -371,12 +409,15 @@
     return { core, poems };
   }
 
-  function parseRevision(data, fallback) {
+  function parseGeneration(data) {
     const content = data?.choices?.[0]?.message?.content;
     const text = Array.isArray(content)
       ? content.map((part) => part?.text || '').join('')
       : content;
-    const payload = extractJson(text);
+    return parseGenerationPayload(extractJson(text));
+  }
+
+  function parseRevisionPayload(payload, fallback) {
     const raw = payload?.poem || (Array.isArray(payload?.poems) ? payload.poems[0] : payload);
     if (!raw || typeof raw !== 'object') {
       throw new ConnectionError('INVALID_RESPONSE', '模型没有返回修改稿。');
@@ -391,6 +432,47 @@
       language: String(raw.language || fallback.language || 'zh-Hans').trim(),
       stanzas,
     };
+  }
+
+  function parseRevision(data, fallback) {
+    const content = data?.choices?.[0]?.message?.content;
+    const text = Array.isArray(content)
+      ? content.map((part) => part?.text || '').join('')
+      : content;
+    return parseRevisionPayload(extractJson(text), fallback);
+  }
+
+  function validateGenerationResult(parsed, form) {
+    const canonical = (value) => ({ free_verse: 'free', prose_poem: 'prose' }[value] || value);
+    const actual = parsed.poems.map((poem) => canonical(poem.form));
+    const selected = String(form || 'any').split(',').filter((value) => value !== 'any');
+    if (
+      actual.some((value) => !['classical', 'haiku', 'prose', 'free', 'sonnet', 'aphoristic'].includes(value))
+      || actual[0] === actual[1]
+      || selected.some((value) => !actual.includes(value))
+    ) {
+      throw new ConnectionError('INVALID_RESPONSE', '模型未遵守所选的两种不同诗体，请重试。');
+    }
+    parsed.poems.forEach((poem, index) => {
+      poem.form = actual[index];
+      const lines = poem.stanzas.flat();
+      if (
+        (poem.form === 'sonnet' && lines.length !== 14)
+        || (poem.form === 'haiku' && (![3, 5].includes(lines.length) || !/[ぁ-ヿ]/.test(lines.join(''))))
+      ) {
+        throw new ConnectionError('INVALID_RESPONSE', '返回的诗行与诗体不符，请重试。');
+      }
+    });
+    return parsed;
+  }
+
+  function teacherConnectionError(error, fallback = '教师体验请求失败。') {
+    if (error instanceof ConnectionError) return error;
+    if (error?.name === 'TeacherError') {
+      return new ConnectionError(error.code || 'TEACHER_ERROR', error.message || fallback);
+    }
+    if (error?.name === 'AbortError') return new ConnectionError('ABORTED', fallback);
+    return new ConnectionError('TEACHER_UNAVAILABLE', '无法连接教师体验服务，请检查网络后重试。');
   }
 
   async function postGeneration(body, endpoint, signal) {
@@ -418,6 +500,20 @@
   }
 
   async function suggestImages(source) {
+    if (teacherMode) {
+      try {
+        if (!window.AIPoetTeacher?.poet) throw new ConnectionError('TEACHER_UNAVAILABLE', '教师体验服务不可用。');
+        const payload = await window.AIPoetTeacher.poet('suggest', { source }, { signal: AbortSignal.timeout(60000) });
+        return PoetMuses.read(payload);
+      } catch (error) {
+        if (error instanceof ConnectionError) throw error;
+        if (error?.name === 'AbortError' || error?.name === 'TimeoutError') {
+          throw new ConnectionError('TIMEOUT', '联想超时，请稍后重试。');
+        }
+        if (error?.name === 'TeacherError') throw teacherConnectionError(error, '无法获取意象，请稍后重试。');
+        throw new ConnectionError('INVALID_RESPONSE', error?.message || '无法获取意象，请稍后重试。');
+      }
+    }
     if (!apiKey || state !== 'connected') throw new Error('请先连接模型。');
     const response = await postGeneration({
       model:connectedModel, messages:[{role:'system',content:PoetMuses.prompt},{role:'user',content:source}],
@@ -428,6 +524,7 @@
   }
 
   async function generatePoems({ brief, mood, form, innovation }) {
+    if (teacherMode) return generateTeacherPoems({ brief, mood, form, innovation });
     if (state !== 'connected' || !apiKey) {
       throw new ConnectionError('NOT_CONNECTED', '请先连接模型，再开始真实 AI 创作。');
     }
@@ -487,18 +584,7 @@
         throw new ConnectionError('INVALID_RESPONSE', '模型服务返回的不是 JSON。');
       }
 
-      const parsed = parseGeneration(data);
-      const canonical = f => ({free_verse:'free',prose_poem:'prose'}[f] || f);
-      const actual = parsed.poems.map(p => canonical(p.form));
-      const selected = String(form || 'any').split(',').filter(f => f !== 'any');
-      if (actual.some(f=>!['classical','haiku','prose','free','sonnet','aphoristic'].includes(f)) || actual[0] === actual[1] || selected.some(f => !actual.includes(f))) throw new ConnectionError('INVALID_RESPONSE', '模型未遵守所选的两种不同诗体，请重试。');
-      parsed.poems.forEach((p,i)=>{
-        p.form=actual[i];
-        const n=p.stanzas.flat().length;
-        if ((p.form==='sonnet' && n!==14) || (p.form==='haiku' && (![3,5].includes(n) || !/[ぁ-ヿ]/.test(p.stanzas.flat().join(''))))) {
-          throw new ConnectionError('INVALID_RESPONSE','返回的诗行与诗体不符，请重试。');
-        }
-      });
+      const parsed = validateGenerationResult(parseGeneration(data), form);
       return { ...parsed, model: connectedModel };
     } catch (error) {
       if (error instanceof ConnectionError) throw error;
@@ -517,7 +603,42 @@
     if (generationController) generationController.abort();
   }
 
+  async function generateTeacherPoems({ brief, mood, form, innovation }) {
+    if (!window.AIPoetTeacher?.poet) {
+      throw new ConnectionError('TEACHER_UNAVAILABLE', '教师体验服务不可用。');
+    }
+    const controller = new AbortController();
+    generationController = controller;
+    let timedOut = false;
+    const timeout = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 75000);
+    try {
+      const payload = await window.AIPoetTeacher.poet(
+        'direct',
+        { brief, mood, form, innovation },
+        { signal: controller.signal },
+      );
+      const parsed = validateGenerationResult(parseGenerationPayload(payload), form);
+      return { ...parsed, model: '课程体验' };
+    } catch (error) {
+      if (error instanceof ConnectionError) throw error;
+      if (error?.name === 'AbortError') {
+        if (timedOut) throw new ConnectionError('TIMEOUT', '课程体验生成超时（75 秒），请稍后重试。');
+        throw new ConnectionError('ABORTED', '已停止生成。');
+      }
+      throw teacherConnectionError(error, '课程体验生成失败，请重试。');
+    } finally {
+      window.clearTimeout(timeout);
+      generationController = null;
+    }
+  }
+
   async function revisePoem({ poem, brief, core, mood, form, innovation, instruction }) {
+    if (teacherMode) {
+      return reviseTeacherPoem({ poem, brief, core, mood, form, innovation, instruction });
+    }
     if (state !== 'connected' || !apiKey) {
       throw new ConnectionError('NOT_CONNECTED', '请先连接模型，再修改诗稿。');
     }
@@ -599,6 +720,46 @@
     }
   }
 
+  async function reviseTeacherPoem({ poem, brief, core, mood, form, innovation, instruction }) {
+    if (!window.AIPoetTeacher?.poet) {
+      throw new ConnectionError('TEACHER_UNAVAILABLE', '教师体验服务不可用。');
+    }
+    if (!poem || !instruction) {
+      throw new ConnectionError('EMPTY_REVISION', '缺少要修改的诗稿或修改要求。');
+    }
+    const original = {
+      title: poem.title || '无题',
+      form: poem.form || form || 'free_verse',
+      language: poem.language || 'zh-Hans',
+      stanzas: poem.stanzas || [],
+    };
+    const controller = new AbortController();
+    revisionController = controller;
+    let timedOut = false;
+    const timeout = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 75000);
+    try {
+      const payload = await window.AIPoetTeacher.poet(
+        'revise',
+        { poem, brief, core, mood, form, innovation, instruction },
+        { signal: controller.signal },
+      );
+      return { ...parseRevisionPayload(payload, original), model: '课程体验' };
+    } catch (error) {
+      if (error instanceof ConnectionError) throw error;
+      if (error?.name === 'AbortError') {
+        if (timedOut) throw new ConnectionError('TIMEOUT', '课程体验修改超时（75 秒），请稍后重试。');
+        throw new ConnectionError('ABORTED', '已停止修改。');
+      }
+      throw teacherConnectionError(error, '课程体验修改失败，请重试。');
+    } finally {
+      window.clearTimeout(timeout);
+      revisionController = null;
+    }
+  }
+
   function abortRevision() {
     if (revisionController) revisionController.abort();
   }
@@ -620,6 +781,7 @@
   }
 
   function openDialog() {
+    if (teacherMode) return;
     if (dialog.open) return;
     lastFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
       ? document.activeElement
@@ -714,6 +876,10 @@
     if (testController) testController.abort();
     if (generationController) generationController.abort();
     if (revisionController) revisionController.abort();
+    if (teacherMode) {
+      if (dialog.open) dialog.close();
+      return;
+    }
     apiKey = '';
     connectedBaseUrl = '';
     connectedModel = '';
@@ -726,6 +892,10 @@
   });
 
   window.addEventListener('pageshow', () => announceConnection());
+  teacherExitButton?.addEventListener('click', () => {
+    disconnect();
+    try { $('#inspiration')?.focus({ preventScroll: true }); } catch (_) {}
+  });
 
   window.AIPoetAI = Object.freeze({
     open: openDialog,
@@ -738,9 +908,9 @@
     abortGeneration,
     revisePoem,
     abortRevision,
-    getStatus: () => ({ state, model: connectedModel }),
+    getStatus: () => ({ state, model: connectedModel, teacher: teacherMode }),
   });
 
+  if (!initializeTeacherMode()) setChip('disconnected');
   updateActions();
-  setChip('disconnected');
 })();

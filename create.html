@@ -6,8 +6,11 @@
   <meta name="theme-color" content="#08080b">
   <meta name="description" content="AI Poet Create — 从一句表达开始，写成两首不同的诗。">
   <title>AI Poet · Create</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1022'/%3E%3Cpath fill='%23ffdb9f' d='M16 1Q16 16 3 16Q16 16 16 31Q16 16 29 16Q16 16 16 1'/%3E%3C/svg%3E">
   <link rel="preload" href="baskervville.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="create.css">
+  <script defer src="teacher-config.js"></script>
+  <script defer src="teacher-session.js"></script>
   <script defer src="ai-connection.js"></script>
   <script defer src="archive-store.js"></script>
   <script defer src="create.js"></script>
@@ -48,6 +51,14 @@
       <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" hidden>目录</button>
     </div>
   </header>
+
+  <div class="teacher-mode-banner" id="teacher-mode-banner" role="status" hidden>
+    <div class="teacher-mode-copy">
+      <strong>课程体验 · 已连接</strong>
+      <span>点击生成后，输入及必要的诗稿内容将发送至阿里云百炼</span>
+    </div>
+    <button class="teacher-exit" type="button" id="teacher-exit">使用本地示例</button>
+  </div>
 
   <main id="main" tabindex="-1">
 

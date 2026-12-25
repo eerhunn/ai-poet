@@ -165,14 +165,20 @@
 
   function connectionStatus() {
     try {
-      return window.AIPoetAI?.getStatus?.() || { state: 'disconnected', model: '' };
+      return window.AIPoetAI?.getStatus?.() || { state: 'disconnected', model: '', teacher: false };
     } catch {
-      return { state: 'disconnected', model: '' };
+      return { state: 'disconnected', model: '', teacher: false };
     }
   }
 
   function isLive() {
     return connectionStatus().state === 'connected';
+  }
+
+  function liveLabel(detail = '') {
+    const status = connectionStatus();
+    if (status.teacher) return '课程体验 · 已连接';
+    return `AI 实时 · ${detail || status.model || '已连接模型'}`;
   }
 
   function showToast(message) {
@@ -221,15 +227,15 @@
 
     if (!hasText) {
       briefNote.textContent = live
-        ? `AI 实时 · ${model}。写下一句开始。`
+        ? `${liveLabel(model)}。写下一句开始。`
         : '体验模式 · 写下一句，查看所选诗体的示例。';
     } else if (inspiration.value.trim().length < 10) {
       briefNote.textContent = live
-        ? `AI 实时 · 将调用 ${model}。`
+        ? (status.teacher ? '课程体验 · 已连接。将发送到阿里云百炼生成。' : `AI 实时 · 将调用 ${model}。`)
         : '体验模式 · 将展示诗体示例，不调用 AI。';
     } else {
       briefNote.textContent = live
-        ? `AI 实时 · 将使用 ${model} 生成。`
+        ? (status.teacher ? '课程体验 · 已连接。将发送到阿里云百炼生成。' : `AI 实时 · 将使用 ${model} 生成。`)
         : '体验模式 · 诗体示例，不调用 AI。';
     }
   }
@@ -244,7 +250,7 @@
     if (state.phase === 'studio' && state.resultMode) {
       if (state.resultMode === 'live') {
         stageModeNote.textContent = live
-          ? `AI 实时 · ${state.liveModel || model}`
+          ? liveLabel(state.liveModel || model)
           : '上次 AI 生成 · 已断开；下一次为体验示例';
       } else {
         stageModeNote.textContent = live
@@ -253,13 +259,13 @@
       }
     } else {
       stageModeNote.textContent = live
-        ? `AI 实时 · ${model}`
+        ? liveLabel(model)
         : '体验模式 · 诗体示例';
     }
 
     const noteMode = state.resultMode || (live ? 'live' : 'demo');
     saveNote.textContent = noteMode === 'live'
-      ? 'AI 实时 · 点击归档保存作品与修订历史'
+      ? `${status.teacher ? '课程体验' : 'AI 实时'} · 点击归档保存作品与修订历史`
       : '体验模式 · 点击归档保存作品与修订历史';
 
     if (reviseNote) {
@@ -845,6 +851,7 @@
     }
     const settings = readSettings();
     const live = isLive();
+    const status = connectionStatus();
     state.locks = ['', ''];
     state.archiveId = null;
     if(location.search) history.replaceState(null,'',location.pathname);
@@ -860,7 +867,9 @@
     composeBrief.textContent = `“${brief}”`;
     clearTimeout(state.generateTimer);
     setPhase('composing');
-    composeStatusText.textContent = live ? 'AI 实时 · 正在成诗' : '体验模式 · 载入示例';
+    composeStatusText.textContent = live
+      ? (status.teacher ? '课程体验 · 正在成诗' : 'AI 实时 · 正在成诗')
+      : '体验模式 · 载入示例';
 
     if (!live) {
       state.resultMode = null;

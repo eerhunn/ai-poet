@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#08080b">
+  <title>AI Poet · 教师体验验证</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1022'/%3E%3Cpath fill='%23ffdb9f' d='M16 1Q16 16 3 16Q16 16 16 31Q16 16 29 16Q16 16 16 1'/%3E%3C/svg%3E">
+  <link rel="preload" href="baskervville.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face{font-family:ArchiveSerif;src:url(baskervville.ttf);font-display:swap}
+    :root{color-scheme:dark;--ink:#f4eee2;--muted:#b8b2a6;--gold:#d8b48a;--line:rgba(216,180,138,.26);--bg:#08080b}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      min-height:100vh;display:grid;place-items:center;padding:clamp(20px,5vw,64px);
+      font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;color:var(--ink);
+      background:
+        radial-gradient(ellipse at 50% -10%,rgba(245,171,102,.24),transparent 52%),
+        radial-gradient(ellipse at 85% 18%,rgba(124,113,184,.18),transparent 46%),
+        radial-gradient(ellipse at 10% 80%,rgba(63,101,120,.18),transparent 46%),
+        var(--bg);
+    }
+    .shell{width:min(760px,100%);position:relative}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 18%,var(--line) 82%,transparent);margin-bottom:clamp(32px,7vw,72px)}
+    .card{
+      border:1px solid var(--line);border-radius:24px;padding:clamp(28px,6vw,58px);
+      background:linear-gradient(145deg,rgba(20,22,31,.92),rgba(10,12,18,.9));
+      box-shadow:0 28px 80px rgba(0,0,0,.38);backdrop-filter:blur(16px);
+    }
+    .kicker{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;font-size:11px;color:var(--gold);margin:0 0 18px}
+    h1{font-family:ArchiveSerif,Georgia,serif;font-weight:600;font-size:clamp(2rem,6.2vw,3.6rem);line-height:1.04;letter-spacing:-.02em;margin:0 0 20px}
+    p{font-size:clamp(.98rem,1.6vw,1.06rem);line-height:1.85;color:var(--muted);margin:0}
+    .status{border-left:2px solid var(--gold);padding-left:18px;margin-top:28px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    a.button,button.button{
+      font:inherit;font-size:.92rem;min-height:46px;display:inline-flex;align-items:center;justify-content:center;
+      padding:11px 20px;border-radius:999px;border:1px solid var(--line);text-decoration:none;cursor:pointer;
+      color:var(--ink);background:rgba(255,255,255,.04);transition:background .2s ease,border-color .2s ease,transform .2s ease;
+    }
+    a.button.primary,button.button.primary{background:var(--ink);color:#17130e;border-color:var(--ink)}
+    a.button:hover,button.button:hover{background:rgba(255,255,255,.1);border-color:rgba(216,180,138,.6);transform:translateY(-1px)}
+    a.button.primary:hover,button.button.primary:hover{background:#fff7e8;border-color:#fff7e8}
+    [hidden]{display:none!important}
+    .note{font-size:.82rem;line-height:1.7;color:#8d8a84;margin-top:24px}
+    .mark{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--gold);font-family:ArchiveSerif,Georgia,serif;font-size:1.1rem;letter-spacing:.06em}
+    .mark:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px rgba(216,180,138,.8)}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    @media (max-width:520px){.card{border-radius:18px}.actions a,.actions button{width:100%}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="rule" aria-hidden="true"></div>
+    <section class="card" id="teacher-card" data-state="loading" aria-labelledby="status-title">
+      <div class="mark">AI Poet <span aria-hidden="true">✦</span></div>
+      <p class="kicker">Teacher evaluation access</p>
+      <h1 id="status-title">正在验证教师体验链接</h1>
+      <p class="status" id="status-text" role="status" aria-live="polite">请稍候，验证完成后会进入 AI Poet 首页。</p>
+      <div class="actions">
+        <button class="button primary" id="retry" type="button" hidden>重试验证</button>
+        <a class="button" id="local-link" href="./" hidden>返回站点使用本地示例</a>
+      </div>
+      <p class="note" id="privacy-note">验证后，本标签页可以使用课程体验额度。请妥善保管邀请链接，不要公开转发。</p>
+    </section>
+  </main>
+  <script src="teacher-config.js"></script>
+  <script src="teacher-session.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      let inviteToken = '';
+      let verification = null;
+      let verifyController = null;
+      let verifyTimer = null;
+
+      try {
+        const params = new URLSearchParams(location.hash.slice(1));
+        inviteToken = params.get('invite') || '';
+      } catch (_) {
+        inviteToken = '';
+      }
+      if (location.hash) {
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {}
+      }
+      if (inviteToken) {
+        try { window.AIPoetTeacher.clearSession(); } catch (_) {}
+      }
+
+      function setView(state, title, text, { retry = false, local = false } = {}) {
+        const card = $('teacher-card');
+        card.dataset.state = state;
+        $('status-title').textContent = title;
+        $('status-text').textContent = text;
+        $('retry').hidden = !retry;
+        $('local-link').hidden = !local;
+        $('privacy-note').hidden = state === 'success';
+      }
+
+      function verify() {
+        if (!inviteToken) return Promise.resolve({ ok: false, code: 'MISSING_INVITE' });
+        if (!$('teacher-card')) return Promise.resolve({ ok: false, code: 'CONFIG_ERROR' });
+        setView('loading', '正在验证教师体验链接', '请稍候，验证完成后会进入 AI Poet 首页。');
+        if (verifyController) verifyController.abort();
+        verifyController = new AbortController();
+        verifyTimer = setTimeout(() => verifyController.abort(), 15000);
+        return Promise.resolve()
+          .then(() => window.AIPoetTeacher.verifyToken(inviteToken, { signal: verifyController.signal }))
+          .then((result) => ({ ok: true, result }))
+          .catch((error) => ({
+            ok: false,
+            code: error && error.code ? error.code : (error && error.name === 'AbortError' ? 'NETWORK_ERROR' : 'default'),
+            aborted: Boolean(error && error.name === 'AbortError'),
+          }))
+          .finally(() => {
+            clearTimeout(verifyTimer);
+            verifyTimer = null;
+          });
+      }
+
+      function startVerification() {
+        if (verification) return verification;
+        verification = verify();
+        verification.then((outcome) => {
+          if (outcome.ok) {
+            try {
+              window.AIPoetTeacher.setToken(inviteToken);
+            } catch (error) {
+              setView('error', '无法保存课程体验凭证', error.message || '请检查浏览器隐私设置后重试。', { retry: true, local: true });
+              return;
+            }
+            setView('success', '验证通过', '正在进入 AI Poet 首页…');
+            location.replace('./index.html');
+            return;
+          }
+          const code = outcome.code;
+          const messages = {
+            MISSING_INVITE: ['缺少邀请凭证', '请使用作者提供的完整邀请链接。'],
+            INVALID_INVITE: ['邀请链接无效', '请使用作者提供的完整邀请链接。'],
+            INVITE_EXPIRED: ['邀请链接已过期', '请使用新的链接，或返回站点使用本地示例。'],
+            QUOTA_EXHAUSTED: ['体验额度已用完', '本次课程体验的额度已用完，可以返回站点使用本地示例。'],
+            QUOTA_STORE_UNAVAILABLE: ['额度服务暂不可用', '真实生成已停用，请稍后重试或返回站点使用本地示例。'],
+            RATE_LIMITED: ['请求太频繁', '请稍等几秒后重试。'],
+            CONFIG_ERROR: ['体验服务尚未配置', '请联系作者，或返回站点使用本地示例。'],
+            NETWORK_ERROR: ['暂时无法验证', '无法连接教师体验服务，请检查网络后重试。'],
+          };
+          const mapped = messages[code] || ['验证失败', '请稍后重试，或返回站点使用本地示例。'];
+          const retryable = ['NETWORK_ERROR', 'QUOTA_STORE_UNAVAILABLE', 'RATE_LIMITED', 'default'].includes(code);
+          setView('error', mapped[0], mapped[1], { retry: retryable, local: true });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        $('retry').addEventListener('click', () => {
+          verification = null;
+          startVerification();
+        });
+        if (!inviteToken) {
+          setView('error', '缺少邀请凭证', '请使用作者提供的完整邀请链接。', { local: true });
+          return;
+        }
+        startVerification();
+      });
+    })();
+  </script>
+</body>
+</html>
