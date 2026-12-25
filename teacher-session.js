@@ -39,7 +39,18 @@
     }
   }
 
+  function isCourseMode() {
+    if (window.AI_POET_COURSE_MODE !== true) return false;
+    try {
+      getApiBase();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function hasSession() {
+    if (isCourseMode()) return true;
     const token = readToken();
     return token.length >= 16 && token.length <= 512;
   }
@@ -141,8 +152,9 @@
   }
 
   async function poet(task, input, { signal } = {}) {
-    const token = readToken();
-    if (!token) throw new TeacherError('NO_SESSION', MESSAGES.NO_SESSION);
+    const courseMode = isCourseMode();
+    const token = courseMode ? '' : readToken();
+    if (!courseMode && !token) throw new TeacherError('NO_SESSION', MESSAGES.NO_SESSION);
     return request('/poet', { token, body: { task, input }, signal });
   }
 
@@ -150,6 +162,7 @@
     sessionKey: SESSION_KEY,
     getApiBase,
     getToken: readToken,
+    isCourseMode,
     hasSession,
     setToken,
     clearSession,
